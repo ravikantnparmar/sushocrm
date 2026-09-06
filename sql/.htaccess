@@ -1,0 +1,3 @@
+# Block all web access to SQL migration files
+Order deny,allow
+Deny from all
