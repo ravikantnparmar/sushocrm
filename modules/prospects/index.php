@@ -76,7 +76,7 @@ $statWhereStr = implode(' AND ', $statWhere);
 $statSql = "
     SELECT
         COUNT(*) as total,
-        SUM(CASE WHEN lead_priority = 'Hot Lead' OR lead_status = 'Hot Lead' THEN 1 ELSE 0 END) as hot,
+        SUM(CASE WHEN lead_priority = 'Hot Lead' THEN 1 ELSE 0 END) as hot,
         SUM(CASE WHEN lead_status = 'Won' THEN 1 ELSE 0 END) as won,
         SUM(CASE WHEN lead_status = 'Lost' THEN 1 ELSE 0 END) as lost,
         SUM(CASE WHEN DATE(next_followup_date) = CURDATE() THEN 1 ELSE 0 END) as today_followup
@@ -112,7 +112,6 @@ $statusColors = [
     'Lost'            => 'danger',
     'Duplicate'       => 'secondary',
     'Junk'            => 'secondary',
-    'Hot Lead'        => 'danger',
 ];
 
 include __DIR__ . '/../../includes/header.php'; ?>

@@ -1176,7 +1176,7 @@ CREATE TABLE `lead_statuses` (
 
 LOCK TABLES `lead_statuses` WRITE;
 /*!40000 ALTER TABLE `lead_statuses` DISABLE KEYS */;
-INSERT INTO `lead_statuses` VALUES (1,'New Lead','#3b82f6',1,1,'2026-05-31 18:21:16'),(2,'Contact Attempted ','#6366f1',2,1,'2026-05-31 18:21:16'),(3,'Qualified','#64748b',3,1,'2026-06-01 13:46:54'),(4,'Warm Lead','#64748b',4,1,'2026-06-01 13:46:54'),(6,'Cold Lead','#64748b',6,1,'2026-06-01 13:47:45'),(7,'Lost Lead','#64748b',7,1,'2026-06-01 13:47:45'),(8,'Hot Lead','#64748b',8,1,'2026-06-01 13:48:00'),(10,'Proposal Sent','#22c55e',10,1,'2026-05-31 18:21:16'),(11,'Won','#16a34a',11,1,'2026-05-31 18:21:16'),(12,'Contacted','#ef4444',12,1,'2026-05-31 18:21:16');
+INSERT INTO `lead_statuses` VALUES (1,'New Lead','#3b82f6',1,1,'2026-05-31 18:21:16'),(2,'Contact Attempted ','#6366f1',2,1,'2026-05-31 18:21:16'),(3,'Qualified','#64748b',3,1,'2026-06-01 13:46:54'),(7,'Lost Lead','#64748b',7,1,'2026-06-01 13:47:45'),(10,'Proposal Sent','#22c55e',10,1,'2026-05-31 18:21:16'),(11,'Won','#16a34a',11,1,'2026-05-31 18:21:16'),(12,'Contacted','#ef4444',12,1,'2026-05-31 18:21:16');
 /*!40000 ALTER TABLE `lead_statuses` ENABLE KEYS */;
 UNLOCK TABLES;
 
