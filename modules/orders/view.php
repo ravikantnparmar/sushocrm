@@ -65,7 +65,12 @@ include __DIR__ . '/../../includes/header.php';
     <!-- Header -->
     <div class="row mb-5 border-bottom pb-4">
       <div class="col-sm-6">
-        <h2 class="fw-bold text-primary mb-1"><?= APP_NAME ?></h2>
+        <div class="d-flex align-items-center gap-3 mb-2">
+          <?php if(file_exists(__DIR__.'/../../assets/images/company_logo.png')): ?>
+            <img src="<?= BASE_URL ?>/assets/images/company_logo.png" alt="Logo" style="max-height: 50px; object-fit: contain;">
+          <?php endif; ?>
+          <h2 class="fw-bold text-primary mb-0"><?= APP_NAME ?></h2>
+        </div>
         <div class="text-muted small">
           <?= COMPANY_ADDRESS ?><br>
           Email: <?= COMPANY_EMAIL ?> | Phone: <?= COMPANY_PHONE ?><br>

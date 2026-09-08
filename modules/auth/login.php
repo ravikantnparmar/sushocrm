@@ -123,6 +123,7 @@ if ($requiresCaptcha) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login | <?= APP_NAME ?></title>
+  <link rel="icon" type="image/png" href="<?= BASE_URL ?>/assets/img/logo.png">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -492,17 +493,7 @@ if ($requiresCaptcha) {
         <!-- Logo -->
         <div class="brand-logo-wrap">
           <div class="brand-logo-icon">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M12 2C8.686 2 6 4.686 6 8V13.5C6 14.328 5.328 15 4.5 15H19.5C18.672 15 18 14.328 18 13.5V8C18 4.686 15.314 2 12 2Z"
-                fill="currentColor" />
-              <path
-                d="M7 17C7 16.448 7.448 16 8 16H16C16.552 16 17 16.448 17 17C17 17.552 16.552 18 16 18H8C7.448 18 7 17.552 7 17Z"
-                fill="currentColor" opacity="0.8" />
-              <path
-                d="M10 20C10 18.895 10.895 18 12 18C13.105 18 14 18.895 14 20C14 21.105 13.105 22 12 22C10.895 22 10 21.105 10 20Z"
-                fill="currentColor" opacity="0.6" />
-            </svg>
+            <img src="<?= BASE_URL ?>/assets/img/logo.png?v=<?= filemtime(__DIR__ . '/../../assets/img/logo.png') ?>" alt="<?= APP_NAME ?> Logo" style="width: 44px; height: 44px; object-fit: contain;">
           </div>
           <div class="brand-logo-text">Sushobha CRM</div>
         </div>

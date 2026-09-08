@@ -9,7 +9,7 @@ $user = currentUser();
   <!-- Brand -->
   <div class="sidebar-brand">
     <div class="brand-logo">
-      <img src="<?= BASE_URL ?>/assets/img/logo.png" alt="Logo" style="width: 100%; height: 100%; object-fit: contain;">
+      <img src="<?= BASE_URL ?>/assets/img/logo.png?v=<?= filemtime(__DIR__ . '/../assets/img/logo.png') ?>" alt="Logo" style="width: 100%; height: 100%; object-fit: contain;">
     </div>
     <div class="brand-text">
       <span class="brand-name"><?= APP_NAME ?></span>
