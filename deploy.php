@@ -66,10 +66,15 @@ try {
         'Glass Surface', 'Decorative Panels', 'Office Partitions', 'Sliding Doors', 
         'Cladding Panels', 'Handrails & Balustrades'
     )");
-    $pdo->exec("UPDATE `interested_products` SET `product_name` = 'Mirror' WHERE `id` = 6 AND `product_name` = 'Glass Surface'");
-    $pdo->exec("INSERT IGNORE INTO `interested_products` (`id`, `product_name`, `sort_order`, `is_active`) VALUES 
-        (5, 'Wooden Cabinet', 5, 1)
-        ON DUPLICATE KEY UPDATE `product_name` = VALUES(`product_name`), `is_active` = VALUES(`is_active`)");
+    $pdo->exec("INSERT INTO `interested_products` (`id`, `product_name`, `sort_order`, `is_active`) VALUES 
+        (4, 'Cabinets & Storage Solutions', 4, 1),
+        (5, 'Wooden Cabinet', 5, 1),
+        (6, 'Mirror', 6, 1),
+        (7, 'LED Mirrors', 7, 1),
+        (8, 'Modular Kitchen', 8, 1),
+        (9, 'Wardrobe', 9, 1),
+        (10, 'Vanity Units', 10, 1)
+        ON DUPLICATE KEY UPDATE `product_name` = VALUES(`product_name`), `is_active` = VALUES(`is_active`), `sort_order` = VALUES(`sort_order`)");
 
     echo "Deleted lead statuses: $delStatuses\n";
     echo "Deleted interested products: $delProds\n";
