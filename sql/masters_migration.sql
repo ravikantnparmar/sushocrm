@@ -202,21 +202,13 @@ CREATE TABLE IF NOT EXISTS `interested_products` (
 ) ENGINE=InnoDB;
 
 INSERT INTO `interested_products` (`product_name`, `sort_order`) VALUES
-('Partition Systems',           1),
-('Shower Enclosures',           2),
-('Flush Doors',                 3),
 ('Cabinets & Storage Solutions',4),
-('Illuminated Walls',           5),
-('Glass Surface',               6),
+('Wooden Cabinet',              5),
+('Mirror',                      6),
 ('LED Mirrors',                 7),
 ('Modular Kitchen',             8),
 ('Wardrobe',                    9),
-('Vanity Units',                10),
-('Decorative Panels',           11),
-('Office Partitions',           12),
-('Sliding Doors',               13),
-('Cladding Panels',             14),
-('Handrails & Balustrades',     15)
+('Vanity Units',                10)
 ON DUPLICATE KEY UPDATE `sort_order` = VALUES(`sort_order`);
 
 -- ============================================================

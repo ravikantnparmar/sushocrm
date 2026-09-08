@@ -32,18 +32,23 @@ chdir(REPO_DIR);
 
 $commands = [
     'git config --global --add safe.directory ' . escapeshellarg(REPO_DIR),
-    'git fetch origin',
+    'git remote set-url origin https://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@github.com/ravikantnparmar/sushocrm.git',
+    'git fetch origin main',
     'git reset --hard origin/main',
     'git clean -fd',
+    'git remote set-url origin https://github.com/ravikantnparmar/sushocrm.git',
 ];
 
 foreach ($commands as $cmd) {
-    echo "$ $cmd\n";
+    // Mask token in output
+    $displayCmd = preg_replace('/ghp_[a-zA-Z0-9]+@/', '***@', $cmd);
+    echo "$ $displayCmd\n";
     $output = [];
     $returnCode = 0;
     exec($cmd . ' 2>&1', $output, $returnCode);
     foreach ($output as $line) {
-        echo "  $line\n";
+        $cleanLine = preg_replace('/ghp_[a-zA-Z0-9]+@/', '***@', $line);
+        echo "  $cleanLine\n";
     }
     echo "  [exit: $returnCode]\n\n";
     if ($returnCode !== 0 && strpos($cmd, 'safe.directory') === false) {
@@ -51,6 +56,30 @@ foreach ($commands as $cmd) {
     }
 }
 
+echo "\n=== Database Sync ===\n";
+require_once REPO_DIR . '/config/db.php';
+try {
+    $pdo = db();
+    $delStatuses = $pdo->exec("DELETE FROM `lead_statuses` WHERE `status_name` IN ('Warm Lead', 'Cold Lead', 'Hot Lead', 'Lost Lead')");
+    $delProds = $pdo->exec("DELETE FROM `interested_products` WHERE `product_name` IN (
+        'Partition Systems', 'Shower Enclosures', 'Flush Doors', 'Illuminated Walls', 
+        'Glass Surface', 'Decorative Panels', 'Office Partitions', 'Sliding Doors', 
+        'Cladding Panels', 'Handrails & Balustrades'
+    )");
+    $pdo->exec("UPDATE `interested_products` SET `product_name` = 'Mirror' WHERE `id` = 6 AND `product_name` = 'Glass Surface'");
+    $pdo->exec("INSERT IGNORE INTO `interested_products` (`id`, `product_name`, `sort_order`, `is_active`) VALUES 
+        (5, 'Wooden Cabinet', 5, 1)
+        ON DUPLICATE KEY UPDATE `product_name` = VALUES(`product_name`), `is_active` = VALUES(`is_active`)");
+
+    echo "Deleted lead statuses: $delStatuses\n";
+    echo "Deleted interested products: $delProds\n";
+    $activeProds = $pdo->query("SELECT product_name FROM interested_products WHERE is_active = 1 ORDER BY sort_order ASC")->fetchAll(PDO::FETCH_COLUMN);
+    echo "Active interested products: " . implode(', ', $activeProds) . "\n";
+} catch (Exception $e) {
+    echo "Database sync error: " . $e->getMessage() . "\n";
+}
+
 echo "\n=== Done ===\n";
 echo "Latest commit: ";
 echo shell_exec('git log --oneline -1 2>&1');
+

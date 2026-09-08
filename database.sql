@@ -793,7 +793,7 @@ CREATE TABLE `interested_products` (
 
 LOCK TABLES `interested_products` WRITE;
 /*!40000 ALTER TABLE `interested_products` DISABLE KEYS */;
-INSERT INTO `interested_products` VALUES (1,'Partition Systems',1,1,'2026-05-31 18:21:16'),(2,'Shower Enclosures',2,1,'2026-05-31 18:21:16'),(3,'Flush Doors',3,1,'2026-05-31 18:21:16'),(4,'Cabinets & Storage Solutions',4,1,'2026-05-31 18:21:16'),(5,'Illuminated Walls',5,1,'2026-05-31 18:21:16'),(6,'Glass Surface',6,1,'2026-05-31 18:21:16'),(7,'LED Mirrors',7,1,'2026-05-31 18:21:16'),(8,'Modular Kitchen',8,1,'2026-05-31 18:21:16'),(9,'Wardrobe',9,1,'2026-05-31 18:21:16'),(10,'Vanity Units',10,1,'2026-05-31 18:21:16'),(11,'Decorative Panels',11,1,'2026-05-31 18:21:16'),(12,'Office Partitions',12,1,'2026-05-31 18:21:16'),(13,'Sliding Doors',13,1,'2026-05-31 18:21:16'),(14,'Cladding Panels',14,1,'2026-05-31 18:21:16'),(15,'Handrails & Balustrades',15,1,'2026-05-31 18:21:16');
+INSERT INTO `interested_products` VALUES (4,'Cabinets & Storage Solutions',4,1,'2026-05-31 23:51:16'),(5,'Wooden Cabinet',5,1,'2026-05-31 23:51:16'),(6,'Mirror',6,1,'2026-05-31 23:51:16'),(7,'LED Mirrors',7,1,'2026-05-31 23:51:16'),(8,'Modular Kitchen',8,1,'2026-05-31 23:51:16'),(9,'Wardrobe',9,1,'2026-05-31 23:51:16'),(10,'Vanity Units',10,1,'2026-05-31 23:51:16');
 /*!40000 ALTER TABLE `interested_products` ENABLE KEYS */;
 UNLOCK TABLES;
 

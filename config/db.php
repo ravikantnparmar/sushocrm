@@ -81,6 +81,20 @@ class Database {
                     try { $pdo->exec($q); } catch (Exception $ex) {}
                 }
             }
+
+            // Sync lead_statuses (remove priority statuses)
+            $pdo->exec("DELETE FROM `lead_statuses` WHERE `status_name` IN ('Warm Lead', 'Cold Lead', 'Hot Lead', 'Lost Lead')");
+
+            // Sync interested_products (remove removed items, ensure active items)
+            $pdo->exec("DELETE FROM `interested_products` WHERE `product_name` IN (
+                'Partition Systems', 'Shower Enclosures', 'Flush Doors', 'Illuminated Walls', 
+                'Glass Surface', 'Decorative Panels', 'Office Partitions', 'Sliding Doors', 
+                'Cladding Panels', 'Handrails & Balustrades'
+            )");
+            $pdo->exec("UPDATE `interested_products` SET `product_name` = 'Mirror' WHERE `id` = 6 AND `product_name` = 'Glass Surface'");
+            $pdo->exec("INSERT IGNORE INTO `interested_products` (`id`, `product_name`, `sort_order`, `is_active`) VALUES 
+                (5, 'Wooden Cabinet', 5, 1)
+                ON DUPLICATE KEY UPDATE `product_name` = VALUES(`product_name`), `is_active` = VALUES(`is_active`)");
         } catch (Exception $e) {}
     }
 }

@@ -88,9 +88,8 @@ if (empty($productTypes)) {
     $productTypes = ['Bespoke','Turnkey','Supply Only','Labour Only'];
 }
 if (empty($interestedProducts)) {
-    $interestedProducts = ['Partition Systems','Shower Enclosures','Flush Doors',
-        'Cabinets & Storage Solutions','Illuminated Walls','Glass Surface','LED Mirrors',
-        'Modular Kitchen','Wardrobe','Vanity Units','Decorative Panels','Office Partitions'];
+    $interestedProducts = ['Cabinets & Storage Solutions','Wooden Cabinet','Mirror',
+        'LED Mirrors','Modular Kitchen','Wardrobe','Vanity Units'];
 }
 if (empty($meetingTypes)) {
     $meetingTypes = ['Site Visit','Office Meeting','Telephonic','Virtual Meeting',
