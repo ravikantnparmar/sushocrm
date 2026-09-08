@@ -178,7 +178,7 @@ include __DIR__ . '/../../includes/header.php';
             </div>
             <div class="col-12">
               <label class="form-label">Google Maps Location Link</label>
-              <input type="url" name="google_maps_location" id="google_maps_location_input" class="form-control" value="<?= e($_POST['google_maps_location']??'') ?>" placeholder="https://goo.gl/maps/...">
+              <input type="text" inputmode="url" name="google_maps_location" id="google_maps_location_input" class="form-control" value="<?= e($_POST['google_maps_location']??'') ?>" placeholder="https://goo.gl/maps/...">
               
               <div id="googleMapsPreview" class="mt-2 small d-none p-2 bg-light rounded border border-light-subtle">
                 <span class="text-muted"><i class="bi bi-geo-alt-fill text-danger me-1"></i> Location:</span>

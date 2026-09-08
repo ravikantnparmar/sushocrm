@@ -56,7 +56,7 @@
             </div>
             <div class="col-md-6">
               <label class="form-label fw-semibold">Website</label>
-              <input type="url" name="website" id="contact_website" class="form-control">
+              <input type="text" inputmode="url" name="website" id="contact_website" class="form-control" placeholder="e.g. www.absolute.com">
             </div>
             <div class="col-12">
               <label class="form-label fw-semibold">Address</label>

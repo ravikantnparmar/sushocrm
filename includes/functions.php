@@ -29,6 +29,12 @@ function formatDateTime(string $dt): string {
     return formatDate($dt, 'd M Y, h:i A');
 }
 
+function formatUrl(?string $url): string {
+    $url = trim($url ?? '');
+    if ($url === '') return '';
+    return preg_match('#^https?://#i', $url) ? $url : 'https://' . $url;
+}
+
 // --- Flash Messages ---
 function setFlash(string $type, string $message): void {
     $_SESSION['flash'] = ['type' => $type, 'message' => $message];

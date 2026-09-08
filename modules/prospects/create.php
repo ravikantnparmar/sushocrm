@@ -390,8 +390,8 @@ include __DIR__ . '/../../includes/header.php';
               <label class="form-label">Company Website</label>
               <div class="input-group">
                 <span class="input-group-text"><i class="bi bi-globe text-muted"></i></span>
-                <input type="url" name="company_website" class="form-control"
-                       placeholder="https://example.com">
+                <input type="text" inputmode="url" name="company_website" class="form-control"
+                       placeholder="e.g. www.example.com">
               </div>
             </div>
           </div>
@@ -1388,7 +1388,7 @@ document.getElementById('contactForm').addEventListener('submit', function(e) {
       const webDisp = row.querySelector('.contact-website-display');
       if (cWeb) {
         if (webCont) webCont.classList.remove('d-none');
-        if (webDisp) webDisp.href = cWeb;
+        if (webDisp) webDisp.href = /^https?:\/\//i.test(cWeb) ? cWeb : 'https://' + cWeb;
       } else {
         if (webCont) webCont.classList.add('d-none');
       }

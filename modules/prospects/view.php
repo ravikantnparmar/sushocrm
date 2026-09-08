@@ -252,7 +252,7 @@ include __DIR__ . '/../../includes/header.php';
             </div>
             <div class="info-item">
               <div class="label">Company Website</div>
-              <div class="value"><?= $lead['company_website'] ? '<a href="'.e($lead['company_website']).'" target="_blank">View Site <i class="bi bi-box-arrow-up-right ms-1"></i></a>' : '-' ?></div>
+              <div class="value"><?= $lead['company_website'] ? '<a href="'.e(formatUrl($lead['company_website'])).'" target="_blank">View Site <i class="bi bi-box-arrow-up-right ms-1"></i></a>' : '-' ?></div>
             </div>
           </div>
           <hr>
@@ -378,7 +378,7 @@ include __DIR__ . '/../../includes/header.php';
                         </div>
                       <?php endif; ?>
                       <?php if($c['website']): ?>
-                        <div class="small"><i class="bi bi-globe text-muted me-1"></i><a href="<?= e($c['website']) ?>" target="_blank" class="text-decoration-none" style="font-size:11px;">Website</a></div>
+                        <div class="small"><i class="bi bi-globe text-muted me-1"></i><a href="<?= e(formatUrl($c['website'])) ?>" target="_blank" class="text-decoration-none" style="font-size:11px;">Website</a></div>
                       <?php endif; ?>
                     </div>
                   <?php endif; ?>
@@ -619,7 +619,7 @@ include __DIR__ . '/../../includes/header.php';
             </div>
             <div class="col-md-6">
               <label class="form-label fw-semibold">Google Maps Link</label>
-              <input type="url" name="google_maps_link" id="address_google_maps_link" class="form-control">
+              <input type="text" inputmode="url" name="google_maps_link" id="address_google_maps_link" class="form-control" placeholder="https://maps.google.com/...">
             </div>
           </div>
         </div>

@@ -754,7 +754,7 @@ include __DIR__ . '/../../includes/header.php';
                   <label class="form-label">Website</label>
                   <div class="input-group">
                     <span class="input-group-text"><i class="bi bi-globe text-muted"></i></span>
-                    <input type="url" name="company_website" class="form-control" placeholder="https://example.com"
+                    <input type="text" inputmode="url" name="company_website" class="form-control" placeholder="e.g. www.example.com"
                       value="<?= e($lead['company_website']) ?>">
                   </div>
                 </div>
@@ -965,7 +965,7 @@ include __DIR__ . '/../../includes/header.php';
                               </div>
                             <?php endif; ?>
                             <?php if($c['website']): ?>
-                              <div class="small"><i class="bi bi-globe text-muted me-1"></i><a href="<?= e($c['website']) ?>" target="_blank" class="text-decoration-none" style="font-size:11px;">Website</a></div>
+                              <div class="small"><i class="bi bi-globe text-muted me-1"></i><a href="<?= e(formatUrl($c['website'])) ?>" target="_blank" class="text-decoration-none" style="font-size:11px;">Website</a></div>
                             <?php endif; ?>
                           </div>
                         <?php endif; ?>
