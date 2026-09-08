@@ -206,26 +206,7 @@ include __DIR__ . '/../../includes/header.php';
       color: #2563eb;
     }
 
-    /* ---- F2 Master badge ---- */
-    .f2-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-size: 9px;
-      font-weight: 700;
-      color: #6b7280;
-      background: #f3f4f6;
-      border: 1px solid #d1d5db;
-      border-radius: 4px;
-      padding: 1px 5px;
-      vertical-align: middle;
-      margin-left: 4px;
-      letter-spacing: .3px;
-    }
 
-    .f2-badge i {
-      font-size: 8px;
-    }
 
     /* ---- Form controls ---- */
     .form-label {
@@ -630,10 +611,7 @@ include __DIR__ . '/../../includes/header.php';
                 </div>
                 <!-- Lead Status -->
                 <div class="col-md-6">
-                  <label class="form-label">
-                    Lead Status
-                    <span class="f2-badge"><i class="bi bi-keyboard"></i> F2 Master</span>
-                  </label>
+                  <label class="form-label">Lead Status</label>
                   <select name="lead_status" class="form-select">
                     <?php foreach ($leadStatuses as $s): ?>
                       <option value="<?= e($s) ?>" <?= $lead['lead_status'] == $s ? 'selected' : '' ?>><?= e($s) ?></option>
@@ -649,10 +627,7 @@ include __DIR__ . '/../../includes/header.php';
                 </div>
                 <!-- Site Stage -->
                 <div class="col-md-4">
-                  <label class="form-label">
-                    Site Stage
-                    <span class="f2-badge"><i class="bi bi-keyboard"></i> F2 Master</span>
-                  </label>
+                  <label class="form-label">Site Stage</label>
                   <select name="site_stage" class="form-select">
                     <option value="">Select Stage</option>
                     <?php foreach ($siteStages as $ss): ?>
@@ -674,10 +649,7 @@ include __DIR__ . '/../../includes/header.php';
                 </div>
                 <!-- Lead Source -->
                 <div class="col-md-4">
-                  <label class="form-label">
-                    Lead Source
-                    <span class="f2-badge"><i class="bi bi-keyboard"></i> F2 Master</span>
-                  </label>
+                  <label class="form-label">Lead Source</label>
                   <select name="lead_source" class="form-select">
                     <option value="">Select Source</option>
                     <?php foreach ($leadSources as $s): ?>
@@ -687,10 +659,7 @@ include __DIR__ . '/../../includes/header.php';
                 </div>
                 <!-- Lead Priority -->
                 <div class="col-md-4">
-                  <label class="form-label">
-                    Lead Priority
-                    <span class="f2-badge"><i class="bi bi-keyboard"></i> F2 Master</span>
-                  </label>
+                  <label class="form-label">Lead Priority</label>
                   <select name="lead_priority" class="form-select">
                     <?php foreach ($leadPriorities as $p): ?>
                       <option value="<?= e($p) ?>" <?= $lead['lead_priority'] == $p ? 'selected' : '' ?>><?= e($p) ?>
@@ -735,10 +704,7 @@ include __DIR__ . '/../../includes/header.php';
                     value="<?= e($lead['company_name']) ?>" required>
                 </div>
                 <div class="col-md-3">
-                  <label class="form-label">
-                    Company Type
-                    <span class="f2-badge"><i class="bi bi-keyboard"></i> F2 Master</span>
-                  </label>
+                  <label class="form-label">Company Type</label>
                   <select name="company_type" class="form-select">
                     <option value="">Select Type</option>
                     <?php foreach ($companyTypes as $ct): ?>
@@ -757,10 +723,7 @@ include __DIR__ . '/../../includes/header.php';
                   </select>
                 </div>
                 <div class="col-md-4">
-                  <label class="form-label">
-                    Industry Type
-                    <span class="f2-badge"><i class="bi bi-keyboard"></i> F2 Master</span>
-                  </label>
+                  <label class="form-label">Industry Type</label>
                   <select name="industry_type" class="form-select">
                     <option value="">Select Industry</option>
                     <?php foreach ($industryTypes as $it): ?>
