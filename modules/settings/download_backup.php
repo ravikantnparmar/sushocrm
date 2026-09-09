@@ -25,6 +25,9 @@ if (isset($_GET['file'])) {
         header('Cache-Control: must-revalidate');
         header('Pragma: public');
         header('Content-Length: ' . filesize($filePath));
+        if (ob_get_level()) {
+            ob_end_clean();
+        }
         readfile($filePath);
         exit;
     } else {

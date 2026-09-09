@@ -337,10 +337,40 @@ include __DIR__ . '/../../includes/header.php';
         </div>
         <div class="ls-card-body">
           <div class="row g-3">
-            <div class="col-md-6">
-              <label class="form-label">Company Name <span class="text-danger">*</span></label>
-              <input type="text" name="company_name" class="form-control"
-                     placeholder="Enter company or client name" required>
+            <div class="col-md-6 position-relative">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <label class="form-label mb-0">Company Name <span class="text-danger">*</span></label>
+                <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none fw-semibold" 
+                        style="font-size:11px;" onclick="openSelectCompanyModal()">
+                  <i class="bi bi-search me-1"></i>Select Existing Company
+                </button>
+              </div>
+              <div class="input-group">
+                <span class="input-group-text bg-white"><i class="bi bi-building text-muted"></i></span>
+                <input type="text" name="company_name" id="lead_company_name" class="form-control"
+                       placeholder="Type or select existing company..." autocomplete="off" required>
+                <button type="button" class="btn btn-outline-primary" onclick="openSelectCompanyModal()" title="Browse existing companies">
+                  <i class="bi bi-list-ul me-1"></i>Browse
+                </button>
+              </div>
+              <div id="company_autocomplete_dropdown" class="list-group position-absolute shadow w-100" 
+                   style="top: 100%; left: 0; z-index: 1050; display: none; max-height: 260px; overflow-y: auto; background: #fff;">
+              </div>
+              <div id="selected_company_indicator" class="mt-1 d-none">
+                <span class="badge bg-success-subtle text-success border border-success-subtle py-1 px-2 d-inline-flex align-items-center gap-1" style="font-size: 11px;">
+                  <i class="bi bi-check-circle-fill"></i>
+                  <span>Selected Company: <strong id="selected_company_label"></strong></span>
+                  <a href="javascript:void(0)" class="text-danger ms-2 fw-bold text-decoration-none" onclick="clearSelectedCompany()" title="Clear selection">&times;</a>
+                </span>
+              </div>
+              <!-- SAVED ADDRESS DROPDOWN (shown when company has saved addresses) -->
+              <div id="company_saved_address_dropdown_wrap" class="mt-2 d-none">
+                <label class="form-label mb-1 text-dark fw-semibold" style="font-size: 11px;">
+                  <i class="bi bi-geo-alt-fill text-danger me-1"></i>Select Saved Place Address:
+                </label>
+                <select id="company_saved_address_select" class="form-select form-select-sm" onchange="onSavedAddressDropdownChange(this.value)">
+                </select>
+              </div>
             </div>
             <div class="col-md-3">
               <label class="form-label">Company Type</label>
@@ -663,6 +693,7 @@ include __DIR__ . '/../../includes/header.php';
 </div><!-- /.main-content -->
 
 <?php include __DIR__ . '/../../includes/contact_modal_ui.php'; ?>
+<?php include __DIR__ . '/../../includes/company_modal_ui.php'; ?>
 
 <!-- CONTACT ROW TEMPLATE -->
 <template id="contact-tpl">

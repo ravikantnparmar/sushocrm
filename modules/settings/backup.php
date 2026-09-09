@@ -15,6 +15,8 @@ $backupDir = __DIR__ . '/../../backups/';
 if (!is_dir($backupDir)) mkdir($backupDir, 0775, true);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
+    @set_time_limit(300);
+    @ini_set('memory_limit', '512M');
     $action = $_POST['action'];
     $timestamp = date('Y-m-d_His');
     
@@ -36,7 +38,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             
             foreach ($tables as $table) {
                 $res = $db->query("SHOW CREATE TABLE `$table`")->fetch(PDO::FETCH_NUM);
-                $sqlDump .= "DROP TABLE IF EXISTS `$table`;\n" . $res[1] . ";\n\n";
+                if ($res && isset($res[1])) {
+                    $sqlDump .= "DROP TABLE IF EXISTS `$table`;\n" . $res[1] . ";\n\n";
+                }
                 
                 $rows = $db->query("SELECT * FROM `$table`")->fetchAll(PDO::FETCH_ASSOC);
                 foreach ($rows as $row) {
@@ -92,11 +96,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 foreach ($files as $name => $file) {
                     if (!$file->isDir()) {
                         $filePathRelative = substr($file->getRealPath(), strlen($rootPath) + 1);
+                        $normalizedRel = str_replace('\\', '/', $filePathRelative);
                         
                         // Exclude existing backups and some system files
-                        if (strpos($filePathRelative, 'backups' . DIRECTORY_SEPARATOR) === 0) continue;
-                        if (strpos($filePathRelative, '.git' . DIRECTORY_SEPARATOR) === 0) continue;
-                        if (strpos($filePathRelative, 'node_modules' . DIRECTORY_SEPARATOR) === 0) continue;
+                        if (strpos($normalizedRel, 'backups/') === 0) continue;
+                        if (strpos($normalizedRel, '.git/') === 0) continue;
+                        if (strpos($normalizedRel, 'node_modules/') === 0) continue;
                         
                         $zip->addFile($file->getRealPath(), $filePathRelative);
                     }
@@ -182,7 +187,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $sqlDump .= "SET FOREIGN_KEY_CHECKS=0;\n\n";
             foreach ($tables as $table) {
                 $res = $db->query("SHOW CREATE TABLE `$table`")->fetch(PDO::FETCH_NUM);
-                $sqlDump .= "DROP TABLE IF EXISTS `$table`;\n" . $res[1] . ";\n\n";
+                if ($res && isset($res[1])) {
+                    $sqlDump .= "DROP TABLE IF EXISTS `$table`;\n" . $res[1] . ";\n\n";
+                }
                 $rows = $db->query("SELECT * FROM `$table`")->fetchAll(PDO::FETCH_ASSOC);
                 foreach ($rows as $row) {
                     $keys = array_keys($row);
@@ -314,10 +321,13 @@ INSTALLER;
                     foreach ($files as $name => $file) {
                         if (!$file->isDir()) {
                             $filePathRelative = substr($file->getRealPath(), strlen($rootPath) + 1);
+                            $normalizedRel = str_replace('\\', '/', $filePathRelative);
                             
-                            // Exclude backups folder and .git
-                            if (strpos($filePathRelative, 'backups' . DIRECTORY_SEPARATOR) === 0) continue;
-                            if (strpos($filePathRelative, '.git' . DIRECTORY_SEPARATOR) === 0) continue;
+                            // Exclude backups, .git, node_modules, and root transient files
+                            if (strpos($normalizedRel, 'backups/') === 0) continue;
+                            if (strpos($normalizedRel, '.git/') === 0) continue;
+                            if (strpos($normalizedRel, 'node_modules/') === 0) continue;
+                            if ($normalizedRel === 'database.sql' || $normalizedRel === 'install.php') continue;
                             
                             $zip->addFile($file->getRealPath(), $filePathRelative);
                         }
@@ -376,6 +386,15 @@ include __DIR__ . '/../../includes/header.php';
 </div>
 <div class="page-content">
 <?= flashHtml() ?>
+
+<?php if (!extension_loaded('zip')): ?>
+<div class="alert alert-warning d-flex align-items-center mb-4" role="alert">
+    <i class="bi bi-exclamation-triangle-fill fs-4 me-3 text-warning"></i>
+    <div>
+        <strong>PHP Zip Extension Missing:</strong> The <code>zip</code> extension is not enabled in your PHP configuration. Program files and Full System backups require this extension. Please enable <code>extension=zip</code> in your <code>php.ini</code>.
+    </div>
+</div>
+<?php endif; ?>
 
 <div class="page-header">
   <div class="page-header-left">
