@@ -72,9 +72,9 @@ switch ($lookupPlatform) {
         break;
 
     case 'linkedin':
-        // LinkedIn OAuth 2.0
-        $defaultScopes = 'r_liteprofile,r_organization_social,w_organization_social';
-        $scopes = !empty($app['scopes']) ? $app['scopes'] : $defaultScopes;
+        // LinkedIn OAuth 2.0 (Modern OpenID Connect & Member Social)
+        $defaultScopes = 'openid profile email w_member_social';
+        $scopes = !empty($app['scopes']) ? str_replace(',', ' ', $app['scopes']) : $defaultScopes;
 
         $authUrl = 'https://www.linkedin.com/oauth/v2/authorization?' . http_build_query([
             'response_type' => 'code',

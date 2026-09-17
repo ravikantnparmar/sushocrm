@@ -256,6 +256,20 @@ try {
         ");
         $upsertLi->execute([$liId, $liName, '@' . strtolower(preg_replace('/[^a-zA-Z0-9_]/', '', $liName)), $liAvatar, $liToken]);
 
+        // Also sync token to Marketing Hub (platform_id 3: LinkedIn Ads)
+        try {
+            $mktCreds = json_encode([
+                'api_key' => $app['app_id'],
+                'api_secret' => $app['app_secret'],
+                'access_token' => $liToken
+            ]);
+            $pdo->prepare("
+                INSERT INTO marketing_platform_settings (platform_id, account_id, credentials, is_connected, sync_status, last_sync_at)
+                VALUES (3, ?, ?, 1, 'success', NOW())
+                ON DUPLICATE KEY UPDATE account_id=?, credentials=?, is_connected=1, sync_status='success', last_sync_at=NOW()
+            ")->execute([$liId, $mktCreds, $liId, $mktCreds]);
+        } catch (Throwable $e) {}
+
         setFlash('success', "⚡ 1-Click OAuth Success: Connected LinkedIn account \"{$liName}\"!");
         header('Location: accounts.php');
         exit;
