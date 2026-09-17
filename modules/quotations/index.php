@@ -19,7 +19,16 @@ if (!isAdmin()) {
     $params[] = $_SESSION['user_id'];
 }
 if ($search) { $where[] = '(q.quote_number LIKE ? OR c.company_name LIKE ? OR c.company_email LIKE ?)'; $params = array_merge($params, ["%$search%","%$search%","%$search%"]); }
-if ($status) { $where[] = 'q.status = ?'; $params[] = $status; }
+if ($status) {
+    if ($status === 'pending_approval') {
+        $where[] = "q.approval_status IN ('pending', 'under_review')";
+    } elseif ($status === 'accepted' || $status === 'converted') {
+        $where[] = "q.status IN ('accepted', 'converted')";
+    } else {
+        $where[] = 'q.status = ?';
+        $params[] = $status;
+    }
+}
 
 $whereStr = implode(' AND ', $where);
 
@@ -74,40 +83,40 @@ include __DIR__ . '/../../includes/header.php';
 <!-- Dashboard Widgets -->
 <div class="row g-3 mb-4">
     <div class="col-md">
-        <div class="stat-card primary">
+        <a href="<?= BASE_URL ?>/modules/quotations/index.php" class="stat-card primary text-decoration-none d-flex" title="View All Quotations">
             <div class="stat-icon primary"><i class="bi bi-file-text"></i></div>
             <div class="stat-info">
                 <div class="stat-value"><?= number_format((float)($stats['total'] ?? 0)) ?></div>
                 <div class="stat-label">Total Quotations</div>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-md">
-        <div class="stat-card warning">
+        <a href="<?= isAdmin() ? (BASE_URL . '/modules/approvals/index.php') : (BASE_URL . '/modules/quotations/index.php?status=pending_approval') ?>" class="stat-card warning text-decoration-none d-flex" title="View Pending Approval">
             <div class="stat-icon warning"><i class="bi bi-shield-exclamation"></i></div>
             <div class="stat-info">
                 <div class="stat-value"><?= number_format((float)($stats['pending_approval'] ?? 0)) ?></div>
                 <div class="stat-label">Pending Approval</div>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-md">
-        <div class="stat-card success">
+        <a href="<?= BASE_URL ?>/modules/quotations/index.php?status=accepted" class="stat-card success text-decoration-none d-flex" title="View Won / Converted Quotations">
             <div class="stat-icon success"><i class="bi bi-check-circle"></i></div>
             <div class="stat-info">
                 <div class="stat-value"><?= number_format((float)($stats['converted'] ?? 0)) ?></div>
                 <div class="stat-label">Won / Converted</div>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-md">
-        <div class="stat-card secondary">
+        <a href="<?= BASE_URL ?>/modules/quotations/index.php?status=draft" class="stat-card secondary text-decoration-none d-flex" title="View Drafts">
             <div class="stat-icon secondary"><i class="bi bi-pencil-square"></i></div>
             <div class="stat-info">
                 <div class="stat-value"><?= number_format((float)($stats['draft'] ?? 0)) ?></div>
                 <div class="stat-label">Drafts</div>
             </div>
-        </div>
+        </a>
     </div>
 </div>
 

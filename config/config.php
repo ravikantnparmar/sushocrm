@@ -10,10 +10,11 @@ define('COMPANY_ADDRESS', 'A-102, Swagat Status 2, Off New CG Road, Chandkheda, 
 define('COMPANY_GST', '29ABCDE1234F1Z5');
 define('COMPANY_WEBSITE', 'https://www.susho.co');
 $protocol = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on') ? "https" : "http";
-if ($_SERVER['HTTP_HOST'] === 'localhost' || $_SERVER['HTTP_HOST'] === '127.0.0.1') {
-    define('BASE_URL', $protocol . '://localhost/SushoCRM');
+$httpHost = $_SERVER['HTTP_HOST'] ?? 'localhost';
+if ($httpHost === 'localhost' || $httpHost === '127.0.0.1') {
+    define('BASE_URL', $protocol . '://' . $httpHost . '/sushobhacrm');
 } else {
-    define('BASE_URL', $protocol . '://' . $_SERVER['HTTP_HOST']);
+    define('BASE_URL', $protocol . '://' . $httpHost);
 }
 define('CURRENCY_SYMBOL', '&#8377;'); // Indian Rupee ₹ as HTML entity - encoding-safe
 define('CURRENCY_CODE', 'INR');

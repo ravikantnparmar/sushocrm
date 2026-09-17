@@ -12,9 +12,9 @@ $errors = [];
 
 // Available modules for granular access control
 $allModules = [
-    'prospects'   => 'Leads & Inquiries',
+    'prospects'   => 'Opportunities',
     'customers'   => 'Customers',
-    'contacts'    => 'Contact Management',
+    'contacts'    => 'Contact',
     'quotations'  => 'Quotations',
     'orders'      => 'Orders',
     'invoices'    => 'Invoices',
@@ -30,6 +30,8 @@ $allModules = [
     'employees'   => 'Employees',
     'attendance'  => 'Attendance',
     'salary'      => 'Salary Management',
+    'social'      => 'Social Hub (Organic Content)',
+    'marketing'   => 'Campaign Hub (Paid Ads)',
     'reports'     => 'Analytics & Reports',
     'approvals'   => 'Approvals',
     'settings'    => 'System Settings'

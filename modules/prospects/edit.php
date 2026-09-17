@@ -40,7 +40,7 @@ $stmtDoc = db()->prepare("SELECT * FROM lead_documents WHERE lead_id = ? ORDER B
 $stmtTime = db()->prepare("SELECT t.*, u.name as user_name FROM lead_timeline t LEFT JOIN users u ON t.user_id = u.id WHERE t.lead_id = ? ORDER BY t.created_at DESC"); $stmtTime->execute([$id]); $timeline = $stmtTime->fetchAll();
 
 $users = getAllUsers();
-$pageTitle = 'Edit Lead: ' . $lead['lead_code'];
+$pageTitle = 'Edit Opportunity: ' . $lead['lead_code'];
 include __DIR__ . '/../../includes/header.php';
 ?>
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -49,7 +49,7 @@ include __DIR__ . '/../../includes/header.php';
 <div class="main-content">
   <div class="topbar">
     <button class="topbar-hamburger" id="hamburgerBtn"><i class="bi bi-list"></i></button>
-    <div class="topbar-title">Edit Lead: <?= e($lead['lead_code']) ?></div>
+    <div class="topbar-title">Edit Opportunity: <?= e($lead['lead_code']) ?></div>
   </div>
 
   <style>
@@ -568,7 +568,7 @@ include __DIR__ . '/../../includes/header.php';
 
       <!-- Top strip with title + action buttons -->
       <div class="lead-edit-topstrip">
-        <h1><i class="bi bi-pencil-square me-2 text-primary" style="font-size:15px;"></i>Edit Lead:
+        <h1><i class="bi bi-pencil-square me-2 text-primary" style="font-size:15px;"></i>Edit Opportunity:
           <?= e($lead['lead_code']) ?>
         </h1>
         <div class="strip-actions">
@@ -576,7 +576,7 @@ include __DIR__ . '/../../includes/header.php';
             <i class="bi bi-x me-1"></i>Cancel
           </a>
           <button type="submit" class="btn btn-sm btn-primary fw-semibold px-4" id="submit-btn">
-            <i class="bi bi-check2-circle me-1"></i>Update Lead
+            <i class="bi bi-check2-circle me-1"></i>Update Opportunity
           </button>
         </div>
       </div>

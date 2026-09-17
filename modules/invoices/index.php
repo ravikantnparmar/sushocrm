@@ -18,7 +18,14 @@ if (!isAdmin()) {
     $params[] = $_SESSION['user_id'];
 }
 if ($search) { $where[] = '(i.invoice_number LIKE ? OR c.company_name LIKE ? OR c.company_email LIKE ?)'; $params = array_merge($params, ["%$search%","%$search%","%$search%"]); }
-if ($status) { $where[] = 'i.status = ?'; $params[] = $status; }
+if ($status) {
+    if ($status === 'overdue') {
+        $where[] = "(i.status = 'overdue' OR (i.status IN ('sent', 'partial') AND i.due_date < CURDATE()))";
+    } else {
+        $where[] = 'i.status = ?';
+        $params[] = $status;
+    }
+}
 $whereStr = implode(' AND ', $where);
 
 $total = db()->prepare("SELECT COUNT(*) FROM invoices i JOIN customers c ON i.customer_id = c.id WHERE $whereStr");

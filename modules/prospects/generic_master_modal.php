@@ -5,8 +5,8 @@ require_once __DIR__ . '/../../config/db.php';
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../includes/functions.php';
 requireLogin();
-
-// All master tables grouped for the UI
+header('Location: ' . BASE_URL . '/modules/settings/masters.php');
+exit;
 $masterGroups = [
     'Lead Masters' => [
         'lead_statuses'      => ['col' => 'status_name',    'label' => 'Lead Statuses',          'has_color' => true],
@@ -58,13 +58,13 @@ include __DIR__ . '/../../includes/header.php';
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
           <li class="breadcrumb-item"><a href="<?= BASE_URL ?>/modules/dashboard/index.php">Home</a></li>
-          <li class="breadcrumb-item">Leads</li>
+          <li class="breadcrumb-item">Opportunities</li>
           <li class="breadcrumb-item active">Masters</li>
         </ol>
       </nav>
     </div>
     <div class="page-header-right">
-      <a href="index.php" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Back to Leads</a>
+      <a href="index.php" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Back to Opportunities</a>
     </div>
   </div>
 

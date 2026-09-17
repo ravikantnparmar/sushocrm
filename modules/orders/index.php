@@ -72,40 +72,40 @@ include __DIR__ . '/../../includes/header.php';
 <!-- Dashboard Widgets -->
 <div class="row g-3 mb-4">
     <div class="col-md">
-        <div class="stat-card primary">
+        <a href="<?= BASE_URL ?>/modules/orders/index.php" class="stat-card primary text-decoration-none d-flex" title="View All Orders">
             <div class="stat-icon primary"><i class="bi bi-cart"></i></div>
             <div class="stat-info">
                 <div class="stat-value"><?= number_format((float)($stats['total'] ?? 0)) ?></div>
                 <div class="stat-label">Total Orders</div>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-md">
-        <div class="stat-card warning">
+        <a href="<?= BASE_URL ?>/modules/orders/index.php?status=pending" class="stat-card warning text-decoration-none d-flex" title="View Pending Orders">
             <div class="stat-icon warning"><i class="bi bi-hourglass-split"></i></div>
             <div class="stat-info">
                 <div class="stat-value"><?= number_format((float)($stats['pending_count'] ?? 0)) ?></div>
                 <div class="stat-label">Pending</div>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-md">
-        <div class="stat-card secondary">
+        <a href="<?= BASE_URL ?>/modules/orders/index.php?status=processing" class="stat-card secondary text-decoration-none d-flex" title="View Processing Orders">
             <div class="stat-icon secondary"><i class="bi bi-gear"></i></div>
             <div class="stat-info">
                 <div class="stat-value"><?= number_format((float)($stats['processing_count'] ?? 0)) ?></div>
                 <div class="stat-label">Processing</div>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-md">
-        <div class="stat-card success">
+        <a href="<?= BASE_URL ?>/modules/orders/index.php?status=completed" class="stat-card success text-decoration-none d-flex" title="View Completed Orders">
             <div class="stat-icon success"><i class="bi bi-check2-all"></i></div>
             <div class="stat-info">
                 <div class="stat-value"><?= number_format((float)($stats['completed_count'] ?? 0)) ?></div>
                 <div class="stat-label">Completed</div>
             </div>
-        </div>
+        </a>
     </div>
 </div>
 

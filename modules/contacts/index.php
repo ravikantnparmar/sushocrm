@@ -9,6 +9,7 @@ requireLogin();
 $pageTitle = 'Master Contacts';
 $search = sanitize($_GET['search'] ?? '');
 $type = sanitize($_GET['type'] ?? '');
+$group = sanitize($_GET['group'] ?? '');
 $page   = max(1, (int)($_GET['page'] ?? 1));
 $per    = RECORDS_PER_PAGE;
 
@@ -16,13 +17,16 @@ $where = ['1=1'];
 $params = [];
 if ($search) { $where[] = '(name LIKE ? OR organization_name LIKE ? OR mobile LIKE ? OR email LIKE ?)'; $params = array_merge($params, ["%$search%","%$search%","%$search%","%$search%"]); }
 if ($type) { $where[] = 'contact_type = ?'; $params[] = $type; }
+if ($group === 'designers') { $where[] = "contact_type IN ('Architect', 'Interior Designer')"; }
+elseif ($group === 'contractors') { $where[] = "contact_type IN ('Builder', 'Contractor', 'Developer')"; }
+elseif ($group === 'vendors') { $where[] = "contact_type IN ('Vendor', 'Channel Partner', 'Fabricator')"; }
 $whereStr = implode(' AND ', $where);
 
 $total = db()->prepare("SELECT COUNT(*) FROM contacts WHERE $whereStr");
 $total->execute($params);
 $totalCount = $total->fetchColumn();
 
-$pag = paginate($totalCount, $per, $page, BASE_URL . '/modules/contacts/index.php?search=' . urlencode($search) . '&type=' . urlencode($type));
+$pag = paginate($totalCount, $per, $page, BASE_URL . '/modules/contacts/index.php?search=' . urlencode($search) . '&type=' . urlencode($type) . '&group=' . urlencode($group));
 
 $stmt = db()->prepare("SELECT * FROM contacts WHERE $whereStr ORDER BY created_at DESC LIMIT $per OFFSET {$pag['offset']}");
 $stmt->execute($params);
@@ -53,7 +57,7 @@ include __DIR__ . '/../../includes/header.php';
 <?= flashHtml() ?>
 <div class="page-header">
   <div class="page-header-left">
-    <h1>Contact Management</h1>
+    <h1>Contact</h1>
     <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="<?= BASE_URL ?>/modules/dashboard/index.php">Home</a></li><li class="breadcrumb-item active">Contacts</li></ol></nav>
   </div>
   <a href="<?= BASE_URL ?>/modules/contacts/create.php" class="btn btn-primary"><i class="bi bi-person-plus me-1"></i>Add Contact</a>
@@ -62,40 +66,40 @@ include __DIR__ . '/../../includes/header.php';
 <!-- Dashboard Widgets -->
 <div class="row g-3 mb-4">
     <div class="col-md">
-        <div class="stat-card primary">
+        <a href="<?= BASE_URL ?>/modules/contacts/index.php" class="stat-card primary text-decoration-none d-flex" title="View All Contacts">
             <div class="stat-icon primary"><i class="bi bi-person-lines-fill"></i></div>
             <div class="stat-info">
                 <div class="stat-value"><?= number_format((float)($stats['total'] ?? 0)) ?></div>
                 <div class="stat-label">Total Contacts</div>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-md">
-        <div class="stat-card success">
+        <a href="<?= BASE_URL ?>/modules/contacts/index.php?group=designers" class="stat-card success text-decoration-none d-flex" title="View Architects & Designers">
             <div class="stat-icon success"><i class="bi bi-vector-pen"></i></div>
             <div class="stat-info">
                 <div class="stat-value"><?= number_format((float)($stats['designers'] ?? 0)) ?></div>
                 <div class="stat-label">Architects & Designers</div>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-md">
-        <div class="stat-card warning">
+        <a href="<?= BASE_URL ?>/modules/contacts/index.php?group=contractors" class="stat-card warning text-decoration-none d-flex" title="View Builders & Contractors">
             <div class="stat-icon warning"><i class="bi bi-building"></i></div>
             <div class="stat-info">
                 <div class="stat-value"><?= number_format((float)($stats['contractors'] ?? 0)) ?></div>
                 <div class="stat-label">Builders & Contractors</div>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-md">
-        <div class="stat-card danger">
+        <a href="<?= BASE_URL ?>/modules/contacts/index.php?group=vendors" class="stat-card danger text-decoration-none d-flex" title="View Vendors & Partners">
             <div class="stat-icon danger"><i class="bi bi-truck"></i></div>
             <div class="stat-info">
                 <div class="stat-value"><?= number_format((float)($stats['vendors'] ?? 0)) ?></div>
                 <div class="stat-label">Vendors & Partners</div>
             </div>
-        </div>
+        </a>
     </div>
 </div>
 
@@ -113,7 +117,7 @@ include __DIR__ . '/../../includes/header.php';
         <?php endforeach; ?>
       </select>
       <button class="btn btn-sm btn-primary" type="submit"><i class="bi bi-search"></i></button>
-      <?php if ($search || $type): ?>
+      <?php if ($search || $type || $group): ?>
         <a href="<?= BASE_URL ?>/modules/contacts/index.php" class="btn btn-sm btn-outline-secondary">Clear</a>
       <?php endif; ?>
     </form>

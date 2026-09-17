@@ -19,7 +19,14 @@ if (!isAdmin()) {
     $params[] = $_SESSION['user_id'];
 }
 if ($search) { $where[] = '(c.company_name LIKE ? OR c.company_email LIKE ? OR c.city LIKE ? OR c.gst_number LIKE ?)'; $params = array_merge($params, ["%$search%","%$search%","%$search%","%$search%"]); }
-if ($status) { $where[] = 'c.company_status = ?'; $params[] = $status; }
+if ($status) {
+    if ($status === 'Inactive') {
+        $where[] = "c.company_status IN ('Inactive', 'Lost', 'Blacklisted')";
+    } else {
+        $where[] = 'c.company_status = ?';
+        $params[] = $status;
+    }
+}
 $whereStr = implode(' AND ', $where);
 
 $total = db()->prepare("SELECT COUNT(*) FROM customers c WHERE $whereStr");
@@ -82,40 +89,40 @@ include __DIR__ . '/../../includes/header.php';
 <!-- Dashboard Widgets -->
 <div class="row g-3 mb-4">
     <div class="col-md">
-        <div class="stat-card primary">
+        <a href="<?= BASE_URL ?>/modules/customers/index.php" class="stat-card primary text-decoration-none d-flex" title="View All Customers">
             <div class="stat-icon primary"><i class="bi bi-people"></i></div>
             <div class="stat-info">
                 <div class="stat-value"><?= number_format((float)($stats['total'] ?? 0)) ?></div>
                 <div class="stat-label">Total Customers</div>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-md">
-        <div class="stat-card success">
+        <a href="<?= BASE_URL ?>/modules/customers/index.php?status=Active" class="stat-card success text-decoration-none d-flex" title="View Active Customers">
             <div class="stat-icon success"><i class="bi bi-check-circle"></i></div>
             <div class="stat-info">
                 <div class="stat-value"><?= number_format((float)($stats['active_count'] ?? 0)) ?></div>
                 <div class="stat-label">Active Customers</div>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-md">
-        <div class="stat-card danger">
+        <a href="<?= BASE_URL ?>/modules/customers/index.php?status=Inactive" class="stat-card danger text-decoration-none d-flex" title="View Inactive / Lost Customers">
             <div class="stat-icon danger"><i class="bi bi-slash-circle"></i></div>
             <div class="stat-info">
                 <div class="stat-value"><?= number_format((float)($stats['inactive_count'] ?? 0)) ?></div>
                 <div class="stat-label">Inactive / Lost</div>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-md">
-        <div class="stat-card warning">
+        <a href="<?= BASE_URL ?>/modules/customers/index.php?status=Prospect" class="stat-card warning text-decoration-none d-flex" title="View Prospects">
             <div class="stat-icon warning"><i class="bi bi-star"></i></div>
             <div class="stat-info">
                 <div class="stat-value"><?= number_format((float)($stats['prospect_count'] ?? 0)) ?></div>
                 <div class="stat-label">Prospects</div>
             </div>
-        </div>
+        </a>
     </div>
 </div>
 

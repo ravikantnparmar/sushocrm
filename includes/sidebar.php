@@ -36,15 +36,26 @@ $_sidebarUser = currentUser();
   </div>
 
   <div class="sidebar-menu" id="sortableSidebar">
+    <script>
+      (function() {
+        try {
+          var sp = sessionStorage.getItem('crm_sidebar_scroll_top');
+          if (sp !== null) {
+            var el = document.getElementById('sortableSidebar');
+            if (el) el.scrollTop = parseInt(sp, 10) || 0;
+          }
+        } catch(e) {}
+      })();
+    </script>
     <?php
     $_sidebarItems = (function() {
         $defaultMenu = [
             ['type' => 'link', 'id' => 'dashboard', 'url' => '/modules/dashboard/index.php', 'icon' => 'bi-speedometer2', 'label' => 'Dashboard', 'match' => '/dashboard/'],
             
             ['type' => 'header', 'id' => 'h_crm', 'label' => 'CRM'],
-            ['type' => 'link', 'id' => 'leads', 'url' => '/modules/prospects/index.php', 'icon' => 'bi-funnel-fill', 'label' => 'Leads', 'match' => '/prospects/'],
+            ['type' => 'link', 'id' => 'leads', 'url' => '/modules/prospects/index.php', 'icon' => 'bi-funnel-fill', 'label' => 'Opportunities', 'match' => '/prospects/'],
             ['type' => 'link', 'id' => 'customers', 'url' => '/modules/customers/index.php', 'icon' => 'bi-people-fill', 'label' => 'Customers', 'match' => '/customers/'],
-            ['type' => 'link', 'id' => 'contacts', 'url' => '/modules/contacts/index.php', 'icon' => 'bi-person-lines-fill', 'label' => 'Contact Management', 'match' => '/contacts/'],
+            ['type' => 'link', 'id' => 'contacts', 'url' => '/modules/contacts/index.php', 'icon' => 'bi-person-lines-fill', 'label' => 'Contact', 'match' => '/contacts/'],
 
             ['type' => 'header', 'id' => 'h_sales', 'label' => 'Sales'],
             ['type' => 'link', 'id' => 'quotations', 'url' => '/modules/quotations/index.php', 'icon' => 'bi-file-text-fill', 'label' => 'Quotations', 'match' => '/quotations/'],
@@ -73,6 +84,25 @@ $_sidebarUser = currentUser();
             ['type' => 'link', 'id' => 'attendance', 'url' => '/modules/attendance/index.php', 'icon' => 'bi-calendar-check', 'label' => 'Attendance', 'match' => '/attendance/'],
             ['type' => 'link', 'id' => 'salary', 'url' => '/modules/salary/index.php', 'icon' => 'bi-currency-exchange', 'label' => 'Salary Management', 'match' => '/salary/'],
 
+            ['type' => 'header', 'id' => 'h_social', 'label' => 'Social Hub (Organic)'],
+            ['type' => 'link', 'id' => 'soc_overview', 'url' => '/modules/social/index.php', 'icon' => 'bi-share-fill', 'label' => 'Social Overview', 'match' => '/social/index'],
+            ['type' => 'link', 'id' => 'soc_composer', 'url' => '/modules/social/composer.php', 'icon' => 'bi-pencil-square', 'label' => 'Post Composer', 'match' => '/social/composer'],
+            ['type' => 'link', 'id' => 'soc_calendar', 'url' => '/modules/social/calendar.php', 'icon' => 'bi-calendar3', 'label' => 'Content Calendar', 'match' => '/social/calendar'],
+            ['type' => 'link', 'id' => 'soc_inbox', 'url' => '/modules/social/inbox.php', 'icon' => 'bi-chat-left-text-fill', 'label' => 'Social Inbox', 'match' => '/social/inbox'],
+            ['type' => 'link', 'id' => 'soc_media', 'url' => '/modules/social/media.php', 'icon' => 'bi-images', 'label' => 'Media Library', 'match' => '/social/media'],
+            ['type' => 'link', 'id' => 'soc_analytics', 'url' => '/modules/social/analytics.php', 'icon' => 'bi-graph-up-arrow', 'label' => 'Social Analytics', 'match' => '/social/analytics'],
+            ['type' => 'link', 'id' => 'soc_accounts', 'url' => '/modules/social/accounts.php', 'icon' => 'bi-diagram-2', 'label' => 'Connected Channels', 'match' => '/social/accounts'],
+
+            ['type' => 'header', 'id' => 'h_marketing', 'label' => 'Campaign Hub (Paid Ads)'],
+            ['type' => 'link', 'id' => 'mkt_dashboard', 'url' => '/modules/marketing/index.php', 'icon' => 'bi-speedometer2', 'label' => 'Executive Dashboard', 'match' => '/marketing/index'],
+            ['type' => 'link', 'id' => 'mkt_studio', 'url' => '/modules/marketing/campaign_studio.php', 'icon' => 'bi-lightning-charge-fill', 'label' => 'Campaign Studio', 'match' => '/marketing/campaign_studio'],
+            ['type' => 'link', 'id' => 'mkt_campaigns', 'url' => '/modules/marketing/campaigns.php', 'icon' => 'bi-collection-fill', 'label' => 'All Campaigns', 'match' => '/marketing/campaigns'],
+            ['type' => 'link', 'id' => 'mkt_performance', 'url' => '/modules/marketing/performance.php', 'icon' => 'bi-graph-up-arrow', 'label' => 'Performance', 'match' => '/marketing/performance'],
+            ['type' => 'link', 'id' => 'mkt_attribution', 'url' => '/modules/marketing/attribution.php', 'icon' => 'bi-diagram-3-fill', 'label' => 'Lead Attribution', 'match' => '/marketing/attribution'],
+            ['type' => 'link', 'id' => 'mkt_automation', 'url' => '/modules/marketing/automation.php', 'icon' => 'bi-lightning-fill', 'label' => 'Automation', 'match' => '/marketing/automation'],
+            ['type' => 'link', 'id' => 'mkt_webhook', 'url' => '/modules/marketing/webhook.php', 'icon' => 'bi-broadcast', 'label' => 'Webhook Engine', 'match' => '/marketing/webhook'],
+            ['type' => 'link', 'id' => 'mkt_settings', 'url' => '/modules/marketing/settings.php', 'icon' => 'bi-plug-fill', 'label' => 'Platform Settings', 'match' => '/marketing/settings'],
+
             ['type' => 'header', 'id' => 'h_reports', 'label' => 'Analytics'],
             ['type' => 'link', 'id' => 'reports', 'url' => '/modules/reports/index.php', 'icon' => 'bi-bar-chart-fill', 'label' => 'Reports', 'match' => '/reports/']
         ];
@@ -82,6 +112,7 @@ $_sidebarUser = currentUser();
             $defaultMenu[] = ['type' => 'link', 'id' => 'approvals', 'url' => '/modules/approvals/index.php', 'icon' => 'bi-shield-check', 'label' => 'Approvals', 'match' => '/approvals/'];
             $defaultMenu[] = ['type' => 'link', 'id' => 'users', 'url' => '/modules/settings/users.php', 'icon' => 'bi-person-gear', 'label' => 'Users', 'match' => '/settings/users'];
             $defaultMenu[] = ['type' => 'link', 'id' => 'announcements', 'url' => '/modules/settings/announcements.php', 'icon' => 'bi-megaphone-fill', 'label' => 'Comm. Board', 'match' => '/settings/announcements'];
+            $defaultMenu[] = ['type' => 'link', 'id' => 'masters', 'url' => '/modules/settings/masters.php', 'icon' => 'bi-database-fill-gear', 'label' => 'Master Data', 'match' => '/settings/masters'];
             $defaultMenu[] = ['type' => 'link', 'id' => 'settings', 'url' => '/modules/settings/index.php', 'icon' => 'bi-gear-fill', 'label' => 'Settings', 'match' => '/settings/index'];
             $defaultMenu[] = ['type' => 'link', 'id' => 'backup', 'url' => '/modules/settings/backup.php', 'icon' => 'bi-shield-check', 'label' => 'System Backup', 'match' => '/settings/backup'];
             $defaultMenu[] = ['type' => 'link', 'id' => 'activity_logs', 'url' => '/modules/settings/activity-logs.php', 'icon' => 'bi-clock-history', 'label' => 'Activity Logs', 'match' => '/activity-logs'];
@@ -140,6 +171,17 @@ $_sidebarUser = currentUser();
     unset($_sidebarItems, $_sidebarItem, $_sidebarUser);
     ?>
   </div>
+  <script>
+    (function() {
+      try {
+        var sp = sessionStorage.getItem('crm_sidebar_scroll_top');
+        if (sp !== null) {
+          var el = document.getElementById('sortableSidebar');
+          if (el) el.scrollTop = parseInt(sp, 10) || 0;
+        }
+      } catch(e) {}
+    })();
+  </script>
 
   <!-- Security & Logout -->
   <div class="sidebar-footer">
@@ -150,4 +192,45 @@ $_sidebarUser = currentUser();
       <i class="bi bi-box-arrow-left"></i><span>Logout</span>
     </a>
   </div>
+
+  <script>
+  (function() {
+    var sb = document.getElementById('sidebar');
+    var sm = document.getElementById('sortableSidebar');
+    if (!sb || !sm) return;
+
+    var KEY = 'crm_sidebar_scroll_top';
+    var isRestoring = false;
+
+    // Apply saved scroll position immediately
+    try {
+      var saved = sessionStorage.getItem(KEY);
+      if (saved !== null) {
+        var target = parseInt(saved, 10) || 0;
+        isRestoring = true;
+        sm.scrollTop = target;
+        setTimeout(function() { isRestoring = false; }, 60);
+      }
+    } catch(e) {}
+
+    // Save position on manual user scroll
+    var timer = null;
+    sm.addEventListener('scroll', function() {
+      if (!isRestoring) {
+        clearTimeout(timer);
+        timer = setTimeout(function() {
+          try { sessionStorage.setItem(KEY, sm.scrollTop); } catch(e) {}
+        }, 30);
+      }
+    }, { passive: true });
+
+    // Capture position immediately on click of any link within the sidebar BEFORE browser navigation
+    sb.addEventListener('click', function(e) {
+      var link = e.target.closest('a');
+      if (link && sm) {
+        try { sessionStorage.setItem(KEY, sm.scrollTop); } catch(e) {}
+      }
+    }, { capture: true, passive: true });
+  })();
+  </script>
 </nav>

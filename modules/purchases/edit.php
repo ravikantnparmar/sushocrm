@@ -58,8 +58,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $new_balance = $total - $amount_paid;
             $balance_diff = $new_balance - $old_balance;
 
-            $stmt = db()->prepare("UPDATE purchases SET purchase_number=?, vendor_id=?, status=?, purchase_date=?, subtotal=?, tax_amount=?, total=?, paid_amount=?, notes=?, terms=? WHERE id=?");
-            $stmt->execute([$purchase_number, $vendor_id, $status, $purchase_date?:null, $subtotal, $tax_amount, $total, $amount_paid, $notes, $terms, $id]);
+            $payment_status = 'unpaid';
+            if ($amount_paid >= $total && $total > 0) {
+                $payment_status = 'paid';
+            } elseif ($amount_paid > 0) {
+                $payment_status = 'partial';
+            }
+
+            $stmt = db()->prepare("UPDATE purchases SET purchase_number=?, vendor_id=?, status=?, payment_status=?, purchase_date=?, subtotal=?, tax_amount=?, total=?, paid_amount=?, notes=?, terms=? WHERE id=?");
+            $stmt->execute([$purchase_number, $vendor_id, $status, $payment_status, $purchase_date?:null, $subtotal, $tax_amount, $total, $amount_paid, $notes, $terms, $id]);
 
             db()->prepare("DELETE FROM purchase_items WHERE purchase_id=?")->execute([$id]);
 

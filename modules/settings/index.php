@@ -69,6 +69,10 @@ include __DIR__ . '/../../includes/header.php';
             <div class="crm-card-body p-4">
                 <h5 class="fw-bold mb-4">Quick Links</h5>
                 <div class="list-group list-group-flush border-top border-bottom">
+                    <a href="<?= BASE_URL ?>/modules/settings/masters.php" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3">
+                        <div><i class="bi bi-database-fill-gear me-2 text-warning"></i>Master Data Management</div>
+                        <i class="bi bi-chevron-right small text-muted"></i>
+                    </a>
                     <a href="<?= BASE_URL ?>/modules/settings/users.php" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3">
                         <div><i class="bi bi-people me-2 text-primary"></i>Manage Users</div>
                         <i class="bi bi-chevron-right small text-muted"></i>

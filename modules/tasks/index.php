@@ -15,6 +15,7 @@ $isManager = currentRole() === 'manager' || $isAdmin;
 $statusFilter = $_GET['status'] ?? '';
 $priorityFilter = $_GET['priority'] ?? '';
 $assigneeFilter = $_GET['assignee'] ?? ($isManager ? '' : $userId);
+$filter = $_GET['filter'] ?? '';
 $page = (int)($_GET['page'] ?? 1);
 $perPage = 20;
 
@@ -28,19 +29,46 @@ $query = "SELECT t.*, c.name as category_name, c.color as category_color,
           LEFT JOIN task_statuses s ON t.status_id = s.id
           WHERE 1=1";
 $params = [];
+$cParams = [];
+$countQuery = "SELECT COUNT(DISTINCT t.id) FROM tasks t LEFT JOIN task_statuses s ON t.status_id = s.id WHERE 1=1";
 
-// Apply filters
+// Apply quick card filter
+if ($filter === 'my_active') {
+    $cond = " AND t.id IN (SELECT task_id FROM task_assignments WHERE user_id = ?) AND s.is_terminal = 0";
+    $query .= $cond; $params[] = $userId;
+    $countQuery .= $cond; $cParams[] = $userId;
+} elseif ($filter === 'overdue') {
+    $cond = " AND t.id IN (SELECT task_id FROM task_assignments WHERE user_id = ?) AND s.is_terminal = 0 AND DATE(t.due_date) < CURDATE()";
+    $query .= $cond; $params[] = $userId;
+    $countQuery .= $cond; $cParams[] = $userId;
+} elseif ($filter === 'upcoming') {
+    $cond = " AND t.id IN (SELECT task_id FROM task_assignments WHERE user_id = ?) AND s.is_terminal = 0 AND DATE(t.due_date) BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 7 DAY)";
+    $query .= $cond; $params[] = $userId;
+    $countQuery .= $cond; $cParams[] = $userId;
+} elseif ($filter === 'completed') {
+    $cond = " AND t.id IN (SELECT task_id FROM task_assignments WHERE user_id = ?) AND s.is_terminal = 1 AND MONTH(t.completion_date) = MONTH(CURRENT_DATE())";
+    $query .= $cond; $params[] = $userId;
+    $countQuery .= $cond; $cParams[] = $userId;
+}
+
+// Apply standard filters
 if ($statusFilter !== '') {
     $query .= " AND t.status_id = ?";
     $params[] = $statusFilter;
+    $countQuery .= " AND t.status_id = ?";
+    $cParams[] = $statusFilter;
 }
 if ($priorityFilter !== '') {
     $query .= " AND t.priority_id = ?";
     $params[] = $priorityFilter;
+    $countQuery .= " AND t.priority_id = ?";
+    $cParams[] = $priorityFilter;
 }
 if ($assigneeFilter !== '') {
     $query .= " AND t.id IN (SELECT task_id FROM task_assignments WHERE user_id = ?)";
     $params[] = $assigneeFilter;
+    $countQuery .= " AND t.id IN (SELECT task_id FROM task_assignments WHERE user_id = ?)";
+    $cParams[] = $assigneeFilter;
 }
 
 // Order & Pagination
@@ -56,11 +84,6 @@ $stmt->execute();
 $tasks = $stmt->fetchAll();
 
 // Get total count for pagination
-$countQuery = "SELECT COUNT(DISTINCT t.id) FROM tasks t WHERE 1=1";
-$cParams = [];
-if ($statusFilter !== '') { $countQuery .= " AND t.status_id = ?"; $cParams[] = $statusFilter; }
-if ($priorityFilter !== '') { $countQuery .= " AND t.priority_id = ?"; $cParams[] = $priorityFilter; }
-if ($assigneeFilter !== '') { $countQuery .= " AND t.id IN (SELECT task_id FROM task_assignments WHERE user_id = ?)"; $cParams[] = $assigneeFilter; }
 $countStmt = db()->prepare($countQuery);
 $countStmt->execute($cParams);
 $totalTasks = $countStmt->fetchColumn();
@@ -123,40 +146,40 @@ include __DIR__ . '/../../includes/header.php';
         <!-- Dashboard Widgets -->
         <div class="row g-3 mb-4">
             <div class="col-md">
-                <div class="stat-card primary">
+                <a href="index.php?filter=my_active" class="stat-card primary text-decoration-none d-flex" title="View My Active Tasks">
                     <div class="stat-icon primary"><i class="bi bi-list-task"></i></div>
                     <div class="stat-info">
                         <div class="stat-value"><?= number_format((float)$myTasksCount) ?></div>
                         <div class="stat-label">My Active Tasks</div>
                     </div>
-                </div>
+                </a>
             </div>
             <div class="col-md">
-                <div class="stat-card danger">
+                <a href="index.php?filter=overdue" class="stat-card danger text-decoration-none d-flex" title="View Overdue Tasks">
                     <div class="stat-icon danger"><i class="bi bi-exclamation-circle"></i></div>
                     <div class="stat-info">
                         <div class="stat-value"><?= number_format((float)$overdueCount) ?></div>
                         <div class="stat-label">Overdue</div>
                     </div>
-                </div>
+                </a>
             </div>
             <div class="col-md">
-                <div class="stat-card warning">
+                <a href="index.php?filter=upcoming" class="stat-card warning text-decoration-none d-flex" title="View Upcoming Tasks (7 Days)">
                     <div class="stat-icon warning"><i class="bi bi-calendar-week"></i></div>
                     <div class="stat-info">
                         <div class="stat-value"><?= number_format((float)$upcomingCount) ?></div>
                         <div class="stat-label">Upcoming (7 Days)</div>
                     </div>
-                </div>
+                </a>
             </div>
             <div class="col-md">
-                <div class="stat-card success">
+                <a href="index.php?filter=completed" class="stat-card success text-decoration-none d-flex" title="View Completed This Month">
                     <div class="stat-icon success"><i class="bi bi-check2-all"></i></div>
                     <div class="stat-info">
                         <div class="stat-value"><?= number_format((float)$completedCount) ?></div>
                         <div class="stat-label">Completed This Month</div>
                     </div>
-                </div>
+                </a>
             </div>
         </div>
 
@@ -188,7 +211,7 @@ include __DIR__ . '/../../includes/header.php';
                     </select>
                     <?php endif; ?>
                     <button class="btn btn-sm btn-primary" type="submit"><i class="bi bi-search"></i></button>
-                    <?php if($statusFilter || $priorityFilter || ($isManager && $assigneeFilter)): ?>
+                    <?php if($filter || $statusFilter || $priorityFilter || ($isManager && $assigneeFilter)): ?>
                         <a href="index.php" class="btn btn-sm btn-outline-secondary">Clear</a>
                     <?php endif; ?>
                 </form>

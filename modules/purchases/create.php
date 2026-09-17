@@ -45,9 +45,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             
             $total = $subtotal + $tax_amount;
 
-            $stmt = db()->prepare("INSERT INTO purchases (purchase_number, vendor_id, status, purchase_date, subtotal, tax_amount, total, paid_amount, notes, terms, created_by)
-                VALUES (?,?,?,?,?,?,?,?,?,?,?)");
-            $stmt->execute([$purchase_number, $vendor_id, $status, $purchase_date?:null, $subtotal, $tax_amount, $total, $amount_paid, $notes, $terms, $_SESSION['user_id']]);
+            $payment_status = 'unpaid';
+            if ($amount_paid >= $total && $total > 0) {
+                $payment_status = 'paid';
+            } elseif ($amount_paid > 0) {
+                $payment_status = 'partial';
+            }
+
+            $stmt = db()->prepare("INSERT INTO purchases (purchase_number, vendor_id, status, payment_status, purchase_date, subtotal, tax_amount, total, paid_amount, notes, terms, created_by)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?)");
+            $stmt->execute([$purchase_number, $vendor_id, $status, $payment_status, $purchase_date?:null, $subtotal, $tax_amount, $total, $amount_paid, $notes, $terms, $_SESSION['user_id']]);
             $purchase_id = db()->lastInsertId();
 
             $stmtItem = db()->prepare("INSERT INTO purchase_items (purchase_id, product_id, description, qty, unit, unit_price, tax_rate, tax_amount, line_total)

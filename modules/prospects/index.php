@@ -7,10 +7,11 @@ require_once __DIR__ . '/../../includes/functions.php';
 require_once __DIR__ . '/constants.php';
 requireLogin();
 requirePermission('prospects', 'view');
-$pageTitle = 'Lead Management';
+$pageTitle = 'Opportunities';
 $search = sanitize($_GET['search'] ?? '');
 $status = sanitize($_GET['status'] ?? '');
 $priority = sanitize($_GET['priority'] ?? '');
+$due = sanitize($_GET['due'] ?? '');
 $page = max(1, (int) ($_GET['page'] ?? 1));
 $per = RECORDS_PER_PAGE;
 
@@ -33,6 +34,9 @@ if ($priority) {
     $where[] = 'l.lead_priority = ?';
     $params[] = $priority;
 }
+if ($due === 'today') {
+    $where[] = 'DATE(l.next_followup_date) = CURDATE()';
+}
 
 $whereStr = implode(' AND ', $where);
 
@@ -41,7 +45,7 @@ $totalStmt = db()->prepare("SELECT COUNT(DISTINCT l.id) FROM leads l LEFT JOIN c
 $totalStmt->execute($params);
 $totalCount = $totalStmt->fetchColumn();
 
-$pag = paginate($totalCount, $per, $page, BASE_URL . '/modules/prospects/index.php?search=' . urlencode($search) . '&status=' . urlencode($status) . '&priority=' . urlencode($priority));
+$pag = paginate($totalCount, $per, $page, BASE_URL . '/modules/prospects/index.php?search=' . urlencode($search) . '&status=' . urlencode($status) . '&priority=' . urlencode($priority) . '&due=' . urlencode($due));
 
 // Fetch Leads
 $sql = "SELECT l.*, u.name AS assigned_name,
@@ -121,7 +125,7 @@ include __DIR__ . '/../../includes/header.php'; ?>
 <div class="main-content">
     <div class="topbar">
         <button class="topbar-hamburger" id="hamburgerBtn"><i class="bi bi-list"></i></button>
-        <div class="topbar-title">Lead Management</div>
+        <div class="topbar-title">Opportunities</div>
     </div>
 
     <div class="page-content">
@@ -129,11 +133,11 @@ include __DIR__ . '/../../includes/header.php'; ?>
 
         <div class="page-header">
             <div class="page-header-left">
-                <h1>Leads &amp; Prospects</h1>
+                <h1>Opportunities</h1>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item"><a href="<?= BASE_URL ?>/modules/dashboard/index.php">Home</a></li>
-                        <li class="breadcrumb-item active">Leads</li>
+                        <li class="breadcrumb-item active">Opportunities</li>
                     </ol>
                 </nav>
             </div>
@@ -142,47 +146,47 @@ include __DIR__ . '/../../includes/header.php'; ?>
                     <a href="index.php" class="btn btn-outline-secondary active"><i class="bi bi-list-ul me-1"></i>Table</a>
                     <a href="kanban.php" class="btn btn-outline-secondary"><i class="bi bi-kanban me-1"></i>Kanban</a>
                 </div>
-                <a href="create.php" class="btn btn-primary shadow-sm"><i class="bi bi-plus-lg me-1"></i>Add New Lead</a>
+                <a href="create.php" class="btn btn-primary shadow-sm"><i class="bi bi-plus-lg me-1"></i>Add New Opportunity</a>
             </div>
         </div>
 
         <!-- Dashboard Widgets -->
         <div class="row g-3 mb-4">
             <div class="col-md">
-                <div class="stat-card primary">
+                <a href="<?= BASE_URL ?>/modules/prospects/index.php" class="stat-card primary text-decoration-none d-flex" title="View All Opportunities">
                     <div class="stat-icon primary"><i class="bi bi-funnel"></i></div>
                     <div class="stat-info">
                         <div class="stat-value"><?= number_format((float) ($stats['total'] ?? 0)) ?></div>
-                        <div class="stat-label">Total Leads</div>
+                        <div class="stat-label">Total Opportunities</div>
                     </div>
-                </div>
+                </a>
             </div>
             <div class="col-md">
-                <div class="stat-card danger">
+                <a href="<?= BASE_URL ?>/modules/prospects/index.php?priority=<?= urlencode('Hot Lead') ?>" class="stat-card danger text-decoration-none d-flex" title="View Hot Opportunities">
                     <div class="stat-icon danger"><i class="bi bi-fire"></i></div>
                     <div class="stat-info">
                         <div class="stat-value"><?= number_format((float) ($stats['hot'] ?? 0)) ?></div>
-                        <div class="stat-label">Hot Leads</div>
+                        <div class="stat-label">Hot Opportunities</div>
                     </div>
-                </div>
+                </a>
             </div>
             <div class="col-md">
-                <div class="stat-card success">
+                <a href="<?= BASE_URL ?>/modules/prospects/index.php?status=Won" class="stat-card success text-decoration-none d-flex" title="View Won / Converted Opportunities">
                     <div class="stat-icon success"><i class="bi bi-check-circle"></i></div>
                     <div class="stat-info">
                         <div class="stat-value"><?= number_format((float) ($stats['won'] ?? 0)) ?></div>
                         <div class="stat-label">Won / Converted</div>
                     </div>
-                </div>
+                </a>
             </div>
             <div class="col-md">
-                <div class="stat-card warning">
+                <a href="<?= BASE_URL ?>/modules/prospects/index.php?due=today" class="stat-card warning text-decoration-none d-flex" title="View Opportunities Due Today">
                     <div class="stat-icon warning"><i class="bi bi-calendar2-check"></i></div>
                     <div class="stat-info">
                         <div class="stat-value"><?= number_format((float) ($stats['today_followup'] ?? 0)) ?></div>
                         <div class="stat-label">Due Today</div>
                     </div>
-                </div>
+                </a>
             </div>
         </div>
 
@@ -208,17 +212,17 @@ include __DIR__ . '/../../includes/header.php'; ?>
                         <?php endforeach; ?>
                     </select>
                     <button class="btn btn-sm btn-primary" type="submit">Filter</button>
-                    <?php if ($search || $status || $priority): ?>
+                    <?php if ($search || $status || $priority || $due): ?>
                         <a href="index.php" class="btn btn-sm btn-outline-secondary">Clear</a>
                     <?php endif; ?>
                 </form>
-                <span class="text-muted small"><?= number_format($totalCount) ?> Leads Found</span>
+                <span class="text-muted small"><?= number_format($totalCount) ?> Opportunities Found</span>
             </div>
             <div class="table-responsive">
                 <table class="table crm-table table-hover mb-0">
                     <thead>
                         <tr>
-                            <th>Lead Info</th>
+                            <th>Opportunity Info</th>
                             <th>Contact Person</th>
                             <th>Source</th>
                             <th>Priority</th>
@@ -233,7 +237,7 @@ include __DIR__ . '/../../includes/header.php'; ?>
                             <tr>
                                 <td colspan="8">
                                     <div class="empty-state"><i class="bi bi-funnel"></i>
-                                        <p>No leads matched your search</p>
+                                        <p>No opportunities matched your search</p>
                                     </div>
                                 </td>
                             </tr>

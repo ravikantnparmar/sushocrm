@@ -51,7 +51,7 @@ $companyStatuses    = getMasterList('company_statuses',    'status_name');
 
 // ── Meeting Dropdowns ─────────────────────────────────────
 $meetingTypes    = getMasterList('meeting_types',    'type_name');
-$meetingStatuses = getMasterList('meeting_priorities', 'priority_name');
+$meetingStatuses = getMasterList('meeting_statuses', 'status_name');
 
 // ── Customer Module Dropdowns ─────────────────────────────
 $customerTypes  = getMasterList('customer_types', 'type_name');

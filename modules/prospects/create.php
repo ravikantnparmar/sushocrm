@@ -10,7 +10,7 @@ requirePermission('prospects', 'create');
 $users  = getAllUsers();
 $errors = [];
 
-$pageTitle = 'New Lead';
+$pageTitle = 'New Opportunity';
 include __DIR__ . '/../../includes/header.php';
 ?>
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -19,7 +19,7 @@ include __DIR__ . '/../../includes/header.php';
 <div class="main-content">
 <div class="topbar">
   <button class="topbar-hamburger" id="hamburgerBtn"><i class="bi bi-list"></i></button>
-  <div class="topbar-title">New Lead</div>
+  <div class="topbar-title">New Opportunity</div>
 </div>
 
 <style>
@@ -226,14 +226,14 @@ include __DIR__ . '/../../includes/header.php';
   <div class="lead-edit-topstrip">
     <h1>
       <i class="bi bi-plus-circle-fill me-2 text-primary" style="font-size:15px;"></i>
-      New Lead
+      New Opportunity
     </h1>
     <div class="strip-actions">
       <a href="index.php" class="btn btn-sm btn-outline-secondary">
         <i class="bi bi-x me-1"></i>Cancel
       </a>
       <button type="submit" class="btn btn-sm btn-primary fw-semibold px-4" id="submit-btn">
-        <i class="bi bi-check2-circle me-1"></i>Create Lead
+        <i class="bi bi-check2-circle me-1"></i>Create Opportunity
       </button>
     </div>
   </div>

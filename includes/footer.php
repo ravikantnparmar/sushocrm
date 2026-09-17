@@ -15,14 +15,14 @@
 <script src="<?= BASE_URL ?>/assets/js/meeting-reminders.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
-    var sidebar = document.getElementById('sortableSidebar');
-    if (sidebar) {
-        Sortable.create(sidebar, {
+    var sortableSidebarEl = document.getElementById('sortableSidebar');
+    if (sortableSidebarEl) {
+        Sortable.create(sortableSidebarEl, {
             animation: 150,
             handle: '.drag-handle', // use the grip icon as the drag handle for precision
             onEnd: function (evt) {
                 var newOrder = [];
-                sidebar.querySelectorAll('.sidebar-sortable-item').forEach(function(el) {
+                sortableSidebarEl.querySelectorAll('.sidebar-sortable-item').forEach(function(el) {
                     var id = el.getAttribute('data-id');
                     if (id) {
                         newOrder.push(id);
@@ -43,6 +43,9 @@ document.addEventListener("DOMContentLoaded", function() {
                 });
             }
         });
+        if (window.crmRestoreSidebarScroll) {
+            window.crmRestoreSidebarScroll();
+        }
     }
 });
 </script>

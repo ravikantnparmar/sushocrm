@@ -2,24 +2,95 @@
 'use strict';
 
 // ── Sidebar toggle (mobile) ───────────────────────────────────
-const sidebar = document.getElementById('sidebar');
-const overlay = document.querySelector('.sidebar-overlay');
-const hamburger = document.getElementById('hamburgerBtn');
-const sidebarClose = document.getElementById('sidebarClose');
+(function initMobileSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  const overlay = document.querySelector('.sidebar-overlay');
+  const hamburger = document.getElementById('hamburgerBtn');
+  const sidebarClose = document.getElementById('sidebarClose');
 
-function openSidebar() {
-  sidebar?.classList.add('show');
-  overlay?.classList.add('show');
-  document.body.style.overflow = 'hidden';
-}
-function closeSidebar() {
-  sidebar?.classList.remove('show');
-  overlay?.classList.remove('show');
-  document.body.style.overflow = '';
-}
-hamburger?.addEventListener('click', openSidebar);
-sidebarClose?.addEventListener('click', closeSidebar);
-overlay?.addEventListener('click', closeSidebar);
+  function openSidebar() {
+    sidebar?.classList.add('show');
+    overlay?.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSidebar() {
+    sidebar?.classList.remove('show');
+    overlay?.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  window.openSidebar = openSidebar;
+  window.closeSidebar = closeSidebar;
+
+  hamburger?.addEventListener('click', openSidebar);
+  sidebarClose?.addEventListener('click', closeSidebar);
+  overlay?.addEventListener('click', closeSidebar);
+})();
+
+// ── Sidebar Navigation Stability & Scroll Preservation ───────────
+(function initSidebarScrollStability() {
+  const sidebarEl = document.getElementById('sidebar');
+  const menuEl = document.getElementById('sortableSidebar') || document.querySelector('.sidebar-menu');
+  if (!sidebarEl || !menuEl) return;
+
+  const STORAGE_KEY = 'crm_sidebar_scroll_top';
+  let isRestoring = false;
+  let scrollSaveTimer = null;
+
+  // Restore saved scroll position without animation or auto-scrolling
+  function applySavedScroll() {
+    try {
+      const saved = sessionStorage.getItem(STORAGE_KEY);
+      if (saved !== null) {
+        const target = parseInt(saved, 10) || 0;
+        if (Math.abs(menuEl.scrollTop - target) > 0) {
+          isRestoring = true;
+          menuEl.scrollTop = target;
+          setTimeout(() => { isRestoring = false; }, 60);
+        }
+      }
+    } catch (e) {}
+  }
+
+  // Save current scroll position
+  function saveCurrentScroll() {
+    if (isRestoring) return;
+    try {
+      sessionStorage.setItem(STORAGE_KEY, menuEl.scrollTop);
+    } catch (e) {}
+  }
+
+  // Save on manual user scroll
+  menuEl.addEventListener('scroll', function() {
+    if (!isRestoring) {
+      clearTimeout(scrollSaveTimer);
+      scrollSaveTimer = setTimeout(saveCurrentScroll, 40);
+    }
+  }, { passive: true });
+
+  // Save immediately on any click within sidebar before navigation
+  sidebarEl.addEventListener('click', function(e) {
+    saveCurrentScroll();
+  }, { capture: true, passive: true });
+
+  // Save on beforeunload / pagehide
+  window.addEventListener('beforeunload', saveCurrentScroll);
+  window.addEventListener('pagehide', saveCurrentScroll);
+
+  // Apply immediately upon execution
+  applySavedScroll();
+
+  // Re-verify after DOMContentLoaded, requestAnimationFrame, and window load (fonts/styles settled)
+  document.addEventListener('DOMContentLoaded', applySavedScroll);
+  requestAnimationFrame(applySavedScroll);
+  setTimeout(applySavedScroll, 10);
+  setTimeout(applySavedScroll, 50);
+  setTimeout(applySavedScroll, 150);
+  window.addEventListener('load', applySavedScroll);
+  window.addEventListener('pageshow', applySavedScroll);
+
+  // Expose global helper for other scripts (e.g. SortableJS)
+  window.crmRestoreSidebarScroll = applySavedScroll;
+})();
 
 // ── AJAX Table Search ─────────────────────────────────────────
 function initTableSearch(inputId, tableBodyId, searchUrl) {

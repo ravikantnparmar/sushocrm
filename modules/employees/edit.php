@@ -30,9 +30,9 @@ $errors = [];
 
 // Available modules for granular access control
 $allModules = [
-    'prospects'   => 'Leads & Inquiries',
+    'prospects'   => 'Opportunities',
     'customers'   => 'Customers',
-    'contacts'    => 'Contact Management',
+    'contacts'    => 'Contact',
     'quotations'  => 'Quotations',
     'orders'      => 'Orders',
     'invoices'    => 'Invoices',
@@ -48,6 +48,8 @@ $allModules = [
     'employees'   => 'Employees',
     'attendance'  => 'Attendance',
     'salary'      => 'Salary Management',
+    'social'      => 'Social Hub (Organic Content)',
+    'marketing'   => 'Campaign Hub (Paid Ads)',
     'reports'     => 'Analytics & Reports',
     'approvals'   => 'Approvals',
     'settings'    => 'System Settings'
@@ -301,9 +303,80 @@ include __DIR__ . '/../../includes/header.php';
 <?= flashHtml() ?>
 <?php if(isset($errors['general'])): ?><div class="alert alert-danger"><i class="bi bi-exclamation-triangle-fill me-2"></i><?= e($errors['general']) ?></div><?php endif; ?>
 
-<div class="page-header">
+<style>
+.emp-edit-wrapper .crm-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  background: #ffffff;
+  overflow: hidden;
+  transition: box-shadow 0.2s ease;
+}
+.emp-edit-wrapper .crm-card:hover {
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+.emp-edit-wrapper .form-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 5px;
+}
+.emp-edit-wrapper .form-control, 
+.emp-edit-wrapper .form-select {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  padding: 8px 12px;
+  transition: all 0.15s ease;
+}
+.emp-edit-wrapper .form-control:focus, 
+.emp-edit-wrapper .form-select:focus {
+  border-color: #4361ee;
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+}
+.emp-edit-wrapper .input-group-text {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #64748b;
+  border-radius: 8px 0 0 8px;
+}
+.emp-edit-header-bar {
+  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%);
+  border-radius: 14px;
+  padding: 20px 24px;
+  color: #ffffff;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.15);
+}
+.emp-edit-header-bar h1 {
+  color: #ffffff;
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+}
+.emp-edit-header-bar .breadcrumb {
+  margin: 0;
+  font-size: 0.82rem;
+}
+.emp-edit-header-bar .breadcrumb a {
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+}
+.emp-edit-header-bar .breadcrumb a:hover {
+  color: #ffffff;
+}
+.emp-edit-header-bar .breadcrumb-item.active {
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 600;
+}
+.emp-edit-header-bar .breadcrumb-item + .breadcrumb-item::before {
+  color: rgba(255, 255, 255, 0.4);
+}
+</style>
+
+<div class="page-header emp-edit-header-bar d-flex justify-content-between align-items-center flex-wrap gap-3">
   <div class="page-header-left">
-    <h1>Edit Employee: <?= e($emp['name']) ?></h1>
+    <h1><i class="bi bi-person-gear me-2 text-info"></i>Edit Employee: <?= e($emp['name']) ?></h1>
     <nav aria-label="breadcrumb">
       <ol class="breadcrumb">
         <li class="breadcrumb-item"><a href="<?= BASE_URL ?>/modules/dashboard/index.php">Home</a></li>
@@ -314,10 +387,12 @@ include __DIR__ . '/../../includes/header.php';
     </nav>
   </div>
   <div class="d-flex gap-2">
-    <a href="<?= BASE_URL ?>/modules/employees/view.php?id=<?= $id ?>" class="btn btn-outline-secondary"><i class="bi bi-eye me-1"></i>View Profile</a>
-    <a href="<?= BASE_URL ?>/modules/employees/index.php" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Back</a>
+    <a href="<?= BASE_URL ?>/modules/employees/view.php?id=<?= $id ?>" class="btn btn-sm btn-light fw-semibold"><i class="bi bi-eye me-1"></i>View Profile</a>
+    <a href="<?= BASE_URL ?>/modules/employees/index.php" class="btn btn-sm btn-outline-light"><i class="bi bi-arrow-left me-1"></i>Directory</a>
   </div>
 </div>
+
+<div class="emp-edit-wrapper">
 
 <form method="POST" id="editEmployeeForm" novalidate>
   <div class="row g-4">
@@ -750,7 +825,7 @@ include __DIR__ . '/../../includes/header.php';
 </div>
 <?php endif; ?>
 
-</div></div></div>
+</div></div></div></div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {

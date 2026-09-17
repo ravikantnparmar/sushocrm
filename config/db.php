@@ -82,24 +82,35 @@ class Database {
                 }
             }
 
-            // Sync lead_statuses (remove priority statuses)
-            $pdo->exec("DELETE FROM `lead_statuses` WHERE `status_name` IN ('Warm Lead', 'Cold Lead', 'Hot Lead', 'Lost Lead')");
+            // One-time migration cleanup
+            try {
+                $chk = $pdo->query("SELECT value FROM settings WHERE `key` = 'master_init_synced' LIMIT 1");
+                if (!$chk || !$chk->fetch()) {
+                    $pdo->exec("DELETE FROM `lead_statuses` WHERE `status_name` IN ('Warm Lead', 'Cold Lead', 'Hot Lead', 'Lost Lead')");
+                    $pdo->exec("DELETE FROM `interested_products` WHERE `product_name` IN (
+                        'Partition Systems', 'Shower Enclosures', 'Flush Doors', 'Illuminated Walls', 
+                        'Glass Surface', 'Decorative Panels', 'Office Partitions', 'Sliding Doors', 
+                        'Cladding Panels', 'Handrails & Balustrades'
+                    )");
+                    $pdo->exec("INSERT INTO `settings` (`key`, `value`) VALUES ('master_init_synced', '1') ON DUPLICATE KEY UPDATE `value` = '1'");
+                }
+            } catch (Exception $e) {}
 
-            // Sync interested_products (remove removed items, ensure active items)
-            $pdo->exec("DELETE FROM `interested_products` WHERE `product_name` IN (
-                'Partition Systems', 'Shower Enclosures', 'Flush Doors', 'Illuminated Walls', 
-                'Glass Surface', 'Decorative Panels', 'Office Partitions', 'Sliding Doors', 
-                'Cladding Panels', 'Handrails & Balustrades'
-            )");
-            $pdo->exec("INSERT INTO `interested_products` (`id`, `product_name`, `sort_order`, `is_active`) VALUES 
-                (4, 'Cabinets & Storage Solutions', 4, 1),
-                (5, 'Wooden Cabinet', 5, 1),
-                (6, 'Mirror', 6, 1),
-                (7, 'LED Mirrors', 7, 1),
-                (8, 'Modular Kitchen', 8, 1),
-                (9, 'Wardrobe', 9, 1),
-                (10, 'Vanity Units', 10, 1)
-                ON DUPLICATE KEY UPDATE `product_name` = VALUES(`product_name`), `is_active` = VALUES(`is_active`), `sort_order` = VALUES(`sort_order`)");
+            // Ensure oauth_apps table exists for 1-Click OAuth connections
+            try {
+                $pdo->exec("
+                    CREATE TABLE IF NOT EXISTS `oauth_apps` (
+                      `id` INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+                      `platform` VARCHAR(50) NOT NULL UNIQUE,
+                      `app_id` VARCHAR(255) NOT NULL,
+                      `app_secret` VARCHAR(255) NOT NULL,
+                      `scopes` TEXT NULL,
+                      `is_active` TINYINT(1) NOT NULL DEFAULT 1,
+                      `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                      `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+                    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+                ");
+            } catch (Exception $e) {}
         } catch (Exception $e) {}
     }
 }

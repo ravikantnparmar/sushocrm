@@ -131,7 +131,7 @@ if (!empty($announcements) && !isset($_SESSION['announcement_shown'])) {
     $_SESSION['announcement_shown'] = true;
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['post_comment'])) {
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && isset($_POST['post_comment'])) {
     $announcement_id = (int)$_POST['announcement_id'];
     $comment = sanitize($_POST['comment']);
     if ($announcement_id && $comment) {
@@ -169,12 +169,30 @@ include __DIR__ . '/../../includes/header.php';
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
+  text-decoration: none !important;
+  color: inherit !important;
+  cursor: pointer;
 }
 
 .kpi-stat-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 25px rgba(99, 102, 241, 0.08), 0 4px 10px rgba(0, 0, 0, 0.02);
   border-color: rgba(99, 102, 241, 0.25);
+  text-decoration: none !important;
+  color: inherit !important;
+}
+
+.kpi-card-arrow {
+  font-size: 14px;
+  opacity: 0;
+  transform: translateX(-5px);
+  transition: all 0.2s ease;
+  color: #94a3b8;
+}
+
+.kpi-stat-card:hover .kpi-card-arrow {
+  opacity: 0.8;
+  transform: translateX(0);
 }
 
 .kpi-icon-box {
@@ -375,86 +393,94 @@ include __DIR__ . '/../../includes/header.php';
     <!-- ── KPI STATS GRID (ROW 1) ───────────────────────────────── -->
     <div class="row g-3 mb-3">
       <div class="col-12 col-sm-6 col-md-3">
-        <div class="kpi-stat-card primary">
+        <a href="<?= BASE_URL ?>/modules/customers/index.php" class="kpi-stat-card primary" title="View Customers">
           <div class="kpi-icon-box bg-light text-primary"><i class="bi bi-people-fill"></i></div>
           <div class="kpi-info-block">
             <div class="kpi-value"><?= number_format($totalCustomers) ?></div>
             <div class="kpi-label">Total Customers</div>
           </div>
-        </div>
+          <i class="bi bi-arrow-right ms-auto kpi-card-arrow"></i>
+        </a>
       </div>
       
       <div class="col-12 col-sm-6 col-md-3">
-        <div class="kpi-stat-card success">
+        <a href="<?= BASE_URL ?>/modules/payments/index.php" class="kpi-stat-card success" title="View Payments & Revenue">
           <div class="kpi-icon-box bg-light text-success"><i class="bi bi-currency-rupee"></i></div>
           <div class="kpi-info-block">
             <div class="kpi-value"><?= formatCurrency($monthRevenue) ?></div>
             <div class="kpi-label">Revenue This Month</div>
           </div>
-        </div>
+          <i class="bi bi-arrow-right ms-auto kpi-card-arrow"></i>
+        </a>
       </div>
       
       <div class="col-12 col-sm-6 col-md-3">
-        <div class="kpi-stat-card warning">
+        <a href="<?= isAdmin() ? (BASE_URL . '/modules/approvals/index.php') : (BASE_URL . '/modules/quotations/index.php') ?>" class="kpi-stat-card warning" title="View Pending Approvals">
           <div class="kpi-icon-box bg-light text-warning"><i class="bi bi-file-text-fill"></i></div>
           <div class="kpi-info-block">
             <div class="kpi-value"><?= $pendingQuotes ?></div>
             <div class="kpi-label">Pending Approvals</div>
           </div>
-        </div>
+          <i class="bi bi-arrow-right ms-auto kpi-card-arrow"></i>
+        </a>
       </div>
       
       <div class="col-12 col-sm-6 col-md-3">
-        <div class="kpi-stat-card danger">
+        <a href="<?= BASE_URL ?>/modules/orders/index.php" class="kpi-stat-card danger" title="View Orders">
           <div class="kpi-icon-box bg-light text-danger"><i class="bi bi-cart-fill"></i></div>
           <div class="kpi-info-block">
             <div class="kpi-value"><?= $openOrders ?></div>
             <div class="kpi-label">Open Orders</div>
           </div>
-        </div>
+          <i class="bi bi-arrow-right ms-auto kpi-card-arrow"></i>
+        </a>
       </div>
     </div>
 
     <!-- ── KPI STATS GRID (ROW 2) ───────────────────────────────── -->
     <div class="row g-3 mb-4">
       <div class="col-12 col-sm-6 col-md-3">
-        <div class="kpi-stat-card info">
+        <a href="<?= BASE_URL ?>/modules/prospects/index.php" class="kpi-stat-card info" title="View Active Opportunities">
           <div class="kpi-icon-box bg-light text-info"><i class="bi bi-funnel-fill"></i></div>
           <div class="kpi-info-block">
             <div class="kpi-value"><?= $totalProspects ?></div>
-            <div class="kpi-label">Active Leads</div>
+            <div class="kpi-label">Active Opportunities</div>
           </div>
-        </div>
+          <i class="bi bi-arrow-right ms-auto kpi-card-arrow"></i>
+        </a>
       </div>
       
       <div class="col-12 col-sm-6 col-md-3">
-        <div class="kpi-stat-card danger">
+        <a href="<?= BASE_URL ?>/modules/invoices/index.php?status=overdue" class="kpi-stat-card danger" title="View Overdue Invoices">
           <div class="kpi-icon-box bg-light text-danger"><i class="bi bi-receipt-cutoff"></i></div>
           <div class="kpi-info-block">
             <div class="kpi-value"><?= $overdueInvoices ?></div>
             <div class="kpi-label">Overdue Invoices</div>
           </div>
-        </div>
+          <i class="bi bi-arrow-right ms-auto kpi-card-arrow"></i>
+        </a>
       </div>
       
       <div class="col-12 col-sm-6 col-md-3">
-        <div class="kpi-stat-card warning">
+        <a href="<?= BASE_URL ?>/modules/expenses/index.php" class="kpi-stat-card warning" title="View Expenses">
           <div class="kpi-icon-box bg-light text-warning"><i class="bi bi-cash-stack"></i></div>
           <div class="kpi-info-block">
             <div class="kpi-value"><?= formatCurrency($monthExpenses) ?></div>
             <div class="kpi-label">Expenses This Month</div>
           </div>
-        </div>
+          <i class="bi bi-arrow-right ms-auto kpi-card-arrow"></i>
+        </a>
       </div>
       
       <div class="col-12 col-sm-6 col-md-3">
-        <div class="kpi-stat-card success">
+        <a href="<?= BASE_URL ?>/modules/employees/index.php" class="kpi-stat-card success" title="View Employees">
           <div class="kpi-icon-box bg-light text-success"><i class="bi bi-person-badge-fill"></i></div>
           <div class="kpi-info-block">
             <div class="kpi-value"><?= $totalEmployees ?></div>
             <div class="kpi-label">Active Employees</div>
           </div>
-        </div>
+          <i class="bi bi-arrow-right ms-auto kpi-card-arrow"></i>
+        </a>
       </div>
     </div>
 

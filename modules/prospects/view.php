@@ -30,7 +30,7 @@ $stmtMeet = db()->prepare("SELECT * FROM lead_meetings WHERE lead_id = ? ORDER B
 $stmtDoc = db()->prepare("SELECT * FROM lead_documents WHERE lead_id = ? ORDER BY created_at DESC"); $stmtDoc->execute([$id]); $documents = $stmtDoc->fetchAll();
 $stmtTime = db()->prepare("SELECT t.*, u.name as user_name FROM lead_timeline t LEFT JOIN users u ON t.user_id = u.id WHERE t.lead_id = ? ORDER BY t.created_at DESC"); $stmtTime->execute([$id]); $timeline = $stmtTime->fetchAll();
 
-$pageTitle = 'Lead: ' . $lead['lead_code'];
+$pageTitle = 'Opportunity: ' . $lead['lead_code'];
 include __DIR__ . '/../../includes/header.php';
 ?>
 <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -39,7 +39,7 @@ include __DIR__ . '/../../includes/header.php';
 <div class="main-content">
 <div class="topbar">
   <button class="topbar-hamburger" id="hamburgerBtn"><i class="bi bi-list"></i></button>
-  <div class="topbar-title">Lead Details</div>
+  <div class="topbar-title">Opportunity Details</div>
 </div>
 
 <style>
@@ -180,13 +180,13 @@ include __DIR__ . '/../../includes/header.php';
       </div>
       <div class="d-flex gap-2 mt-3 mt-sm-0">
         <a href="index.php" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i>Back</a>
-        <a href="edit.php?id=<?= $id ?>" class="btn btn-primary btn-sm"><i class="bi bi-pencil-fill me-1"></i>Edit Lead</a>
+        <a href="edit.php?id=<?= $id ?>" class="btn btn-primary btn-sm"><i class="bi bi-pencil-fill me-1"></i>Edit Opportunity</a>
         <div class="dropdown">
           <button class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown">Actions</button>
           <ul class="dropdown-menu dropdown-menu-end">
             <!-- <li><a class="dropdown-item" href="export_pdf.php?id=<?= $id ?>"><i class="bi bi-file-pdf text-danger me-2"></i>Export PDF</a></li> -->
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item text-danger" href="#" onclick="if(confirm('Are you sure you want to delete this lead?')) { window.location.href='delete.php?id=<?= $id ?>'; }"><i class="bi bi-trash me-2"></i>Delete Lead</a></li>
+            <li><a class="dropdown-item text-danger" href="#" onclick="if(confirm('Are you sure you want to delete this opportunity?')) { window.location.href='delete.php?id=<?= $id ?>'; }"><i class="bi bi-trash me-2"></i>Delete Opportunity</a></li>
           </ul>
         </div>
       </div>
@@ -194,16 +194,16 @@ include __DIR__ . '/../../includes/header.php';
     
     <div class="row g-3">
       <div class="col-6 col-md-3">
-        <div class="stat-card">
+        <a href="<?= BASE_URL ?>/modules/prospects/index.php?status=<?= urlencode($lead['lead_status']) ?>" class="stat-card text-decoration-none d-block" title="Filter Opportunities by <?= e($lead['lead_status']) ?>">
           <div class="text-muted">Status</div>
           <h5><?= statusBadge($lead['lead_status']) ?></h5>
-        </div>
+        </a>
       </div>
       <div class="col-6 col-md-3">
-        <div class="stat-card">
+        <a href="<?= BASE_URL ?>/modules/prospects/index.php?priority=<?= urlencode($lead['lead_priority']) ?>" class="stat-card text-decoration-none d-block" title="Filter Opportunities by <?= e($lead['lead_priority']) ?>">
           <div class="text-muted">Priority</div>
           <h5><?= statusBadge($lead['lead_priority']) ?: '<span class="text-muted">-</span>' ?></h5>
-        </div>
+        </a>
       </div>
       <div class="col-6 col-md-3">
         <div class="stat-card">

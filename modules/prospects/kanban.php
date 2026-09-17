@@ -7,7 +7,7 @@ require_once __DIR__ . '/../../includes/functions.php';
 require_once __DIR__ . '/constants.php';
 requireLogin();
 
-$pageTitle = 'Leads Kanban';
+$pageTitle = 'Opportunities Kanban';
 $search = sanitize($_GET['search'] ?? '');
 $status = sanitize($_GET['status'] ?? '');
 $priority = sanitize($_GET['priority'] ?? '');
@@ -58,20 +58,20 @@ include __DIR__ . '/../../includes/header.php'; ?>
 <div class="main-content">
 <div class="topbar">
   <button class="topbar-hamburger" id="hamburgerBtn"><i class="bi bi-list"></i></button>
-  <div class="topbar-title">Leads Kanban</div>
+  <div class="topbar-title">Opportunities Kanban</div>
 </div>
 
 <div class="page-content">
     <div class="page-header">
         <div class="page-header-left">
-            <h1>Leads Kanban</h1>
+            <h1>Opportunities Kanban</h1>
         </div>
         <div class="page-header-right">
             <div class="btn-group shadow-sm">
                 <a href="index.php" class="btn btn-outline-secondary"><i class="bi bi-list-ul me-1"></i>Table</a>
                 <button class="btn btn-outline-secondary active"><i class="bi bi-kanban me-1"></i>Kanban</button>
             </div>
-            <a href="create.php" class="btn btn-primary shadow-sm"><i class="bi bi-plus-lg me-1"></i>Add Lead</a>
+            <a href="create.php" class="btn btn-primary shadow-sm"><i class="bi bi-plus-lg me-1"></i>Add Opportunity</a>
         </div>
     </div>
 

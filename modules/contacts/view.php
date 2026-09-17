@@ -126,31 +126,31 @@ include __DIR__ . '/../../includes/header.php';
   <div class="col-12 col-lg-8">
     <div class="row g-3 mb-4">
       <div class="col-md-6 col-xl-4">
-        <div class="crm-stat-card primary">
+        <a href="#tabCustomers" onclick="bootstrap.Tab.getOrCreateInstance(document.querySelector('button[data-bs-target=\'#tabCustomers\']')).show()" class="crm-stat-card primary text-decoration-none d-flex" style="cursor:pointer" title="View Associated Customers">
           <div class="crm-stat-icon"><i class="bi bi-people"></i></div>
           <div class="crm-stat-content">
             <div class="crm-stat-label">Total Customers</div>
             <div class="crm-stat-value"><?= $totalCustomers ?></div>
           </div>
-        </div>
+        </a>
       </div>
       <div class="col-md-6 col-xl-4">
-        <div class="crm-stat-card info">
+        <a href="#tabLeads" onclick="bootstrap.Tab.getOrCreateInstance(document.querySelector('button[data-bs-target=\'#tabLeads\']')).show()" class="crm-stat-card info text-decoration-none d-flex" style="cursor:pointer" title="View Associated Opportunities">
           <div class="crm-stat-icon"><i class="bi bi-funnel"></i></div>
           <div class="crm-stat-content">
-            <div class="crm-stat-label">Total Leads</div>
+            <div class="crm-stat-label">Total Opportunities</div>
             <div class="crm-stat-value"><?= $totalLeads ?></div>
           </div>
-        </div>
+        </a>
       </div>
       <div class="col-md-6 col-xl-4">
-        <div class="crm-stat-card success">
+        <a href="#tabPerformance" onclick="bootstrap.Tab.getOrCreateInstance(document.querySelector('button[data-bs-target=\'#tabPerformance\']')).show()" class="crm-stat-card success text-decoration-none d-flex" style="cursor:pointer" title="View Performance">
           <div class="crm-stat-icon"><i class="bi bi-cash-stack"></i></div>
           <div class="crm-stat-content">
             <div class="crm-stat-label">Business Value</div>
             <div class="crm-stat-value">₹0</div> <!-- Placeholder for Quote Logic -->
           </div>
-        </div>
+        </a>
       </div>
     </div>
 
@@ -158,7 +158,7 @@ include __DIR__ . '/../../includes/header.php';
       <div class="crm-card-header p-0 border-bottom-0">
         <ul class="nav nav-tabs px-4 pt-3" id="contactTabs">
           <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabCustomers">Associated Customers</button></li>
-          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabLeads">Associated Leads</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabLeads">Associated Opportunities</button></li>
           <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabPerformance">Performance</button></li>
         </ul>
       </div>
@@ -168,14 +168,14 @@ include __DIR__ . '/../../includes/header.php';
           <div class="tab-pane fade show active" id="tabCustomers">
             <div class="table-responsive">
               <table class="table table-hover mb-0">
-                <thead class="table-light"><tr><th>Customer Name</th><th>Status</th><th>Role</th><th>Actions</th></tr></thead>
+                <thead class="table-light"><tr><th>Company / Client</th><th>Status</th><th>Role</th><th>Actions</th></tr></thead>
                 <tbody>
                   <?php if (empty($linkedCustomers)): ?>
-                    <tr><td colspan="4" class="text-center text-muted py-4">No associated customers found</td></tr>
+                    <tr><td colspan="4" class="text-center text-muted py-4">No associated customer accounts found</td></tr>
                   <?php else: ?>
                     <?php foreach ($linkedCustomers as $lc): ?>
                     <tr>
-                      <td class="fw-semibold"><a href="<?= BASE_URL ?>/modules/customers/view.php?id=<?= $lc['id'] ?>"><?= e($lc['company_name'] ?: 'Customer') ?></a></td>
+                      <td class="fw-semibold"><a href="<?= BASE_URL ?>/modules/customers/view.php?id=<?= $lc['id'] ?>"><?= e($lc['company_name']) ?></a></td>
                       <td><?= statusBadge($lc['company_status'] ?? '') ?></td>
                       <td><span class="badge bg-light text-dark border"><?= e($lc['role']) ?></span></td>
                       <td><a href="<?= BASE_URL ?>/modules/customers/view.php?id=<?= $lc['id'] ?>" class="btn btn-sm btn-outline-info">View</a></td>
@@ -190,10 +190,10 @@ include __DIR__ . '/../../includes/header.php';
           <div class="tab-pane fade" id="tabLeads">
             <div class="table-responsive">
               <table class="table table-hover mb-0">
-                <thead class="table-light"><tr><th>Lead / Project</th><th>Status</th><th>Role</th><th>Actions</th></tr></thead>
+                <thead class="table-light"><tr><th>Opportunity / Project</th><th>Status</th><th>Role</th><th>Actions</th></tr></thead>
                 <tbody>
                   <?php if (empty($linkedLeads)): ?>
-                    <tr><td colspan="4" class="text-center text-muted py-4">No associated leads found</td></tr>
+                    <tr><td colspan="4" class="text-center text-muted py-4">No associated opportunities found</td></tr>
                   <?php else: ?>
                     <?php foreach ($linkedLeads as $ll): ?>
                     <tr>
