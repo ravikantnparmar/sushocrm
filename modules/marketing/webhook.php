@@ -133,25 +133,50 @@ include __DIR__ . '/../../includes/header.php'; ?>
       </button>
     </div>
 
-    <!-- Webhook Endpoint Details Card -->
-    <div class="card border-0 shadow-sm rounded-3 p-4 mb-4" style="background:#f8fafc;border:1px solid #e2e8f0!important">
-      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-        <div class="fw-bold text-dark fs-6"><i class="bi bi-shield-lock-fill text-primary me-2"></i>Meta & WhatsApp Webhook Configuration</div>
-        <span class="badge bg-success-subtle text-success border border-success-subtle"><i class="bi bi-check-circle-fill me-1"></i>Endpoint Active</span>
-      </div>
-      <div class="row g-3">
-        <div class="col-md-7">
-          <label class="small text-muted fw-semibold">Callback URL (Configure in Meta Developer App):</label>
-          <div class="input-group input-group-sm">
-            <input type="text" class="form-control" value="http://localhost/sushobhacrm/modules/marketing/webhook.php" readonly>
-            <button class="btn btn-outline-secondary" onclick="navigator.clipboard.writeText('http://localhost/sushobhacrm/modules/marketing/webhook.php'); alert('Copied Callback URL!');">Copy</button>
+    <!-- Webhook Endpoint Details Cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm rounded-3 p-4 h-100" style="background:#f8fafc;border:1px solid #e2e8f0!important">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+            <div class="fw-bold text-dark fs-6"><i class="bi bi-facebook text-primary me-2"></i>Meta & WhatsApp Webhook</div>
+            <span class="badge bg-success-subtle text-success border border-success-subtle"><i class="bi bi-check-circle-fill me-1"></i>Active</span>
+          </div>
+          <div class="mb-2">
+            <label class="small text-muted fw-semibold">Callback URL (Meta Developer App):</label>
+            <div class="input-group input-group-sm">
+              <input type="text" class="form-control" value="<?= BASE_URL ?>/modules/marketing/webhook.php" readonly>
+              <button class="btn btn-outline-secondary" onclick="navigator.clipboard.writeText('<?= BASE_URL ?>/modules/marketing/webhook.php'); alert('Copied Callback URL!');">Copy</button>
+            </div>
+          </div>
+          <div>
+            <label class="small text-muted fw-semibold">Verify Token:</label>
+            <div class="input-group input-group-sm">
+              <input type="text" class="form-control font-monospace" value="sushobha_mkt_verify_secret_2026" readonly>
+              <button class="btn btn-outline-secondary" onclick="navigator.clipboard.writeText('sushobha_mkt_verify_secret_2026'); alert('Copied Verify Token!');">Copy</button>
+            </div>
           </div>
         </div>
-        <div class="col-md-5">
-          <label class="small text-muted fw-semibold">Verify Token:</label>
-          <div class="input-group input-group-sm">
-            <input type="text" class="form-control font-monospace" value="sushobha_mkt_verify_secret_2026" readonly>
-            <button class="btn btn-outline-secondary" onclick="navigator.clipboard.writeText('sushobha_mkt_verify_secret_2026'); alert('Copied Verify Token!');">Copy</button>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card border-0 shadow-sm rounded-3 p-4 h-100" style="background:#f8fafc;border:1px solid #e2e8f0!important;border-left:4px solid #0A66C2!important">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+            <div class="fw-bold text-dark fs-6"><i class="bi bi-linkedin text-primary me-2"></i>LinkedIn Lead Gen Forms Webhook</div>
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle"><i class="bi bi-shield-check me-1"></i>Lead Sync Ready</span>
+          </div>
+          <div class="mb-2">
+            <label class="small text-muted fw-semibold">Lead Notification URL (LinkedIn Developer):</label>
+            <div class="input-group input-group-sm">
+              <input type="text" class="form-control" value="<?= BASE_URL ?>/modules/marketing/webhook.php?source=linkedin" readonly>
+              <button class="btn btn-outline-secondary" onclick="navigator.clipboard.writeText('<?= BASE_URL ?>/modules/marketing/webhook.php?source=linkedin'); alert('Copied LinkedIn Lead Webhook URL!');">Copy</button>
+            </div>
+          </div>
+          <div>
+            <label class="small text-muted fw-semibold">Attributed Account:</label>
+            <div class="input-group input-group-sm">
+              <input type="text" class="form-control" value="Ravikant Parmar (@ravikant-parmar-4071651b)" readonly>
+              <a href="settings.php" class="btn btn-outline-primary">Settings</a>
+            </div>
           </div>
         </div>
       </div>
@@ -236,6 +261,7 @@ include __DIR__ . '/../../includes/header.php'; ?>
             <div class="col-md-6">
               <label class="form-label fw-semibold small">Platform Source</label>
               <select name="platform" class="form-select">
+                <option value="LinkedIn Ads (Lead Gen Form)">LinkedIn Ads (Lead Gen Form)</option>
                 <option value="Meta Ads (Instagram)">Meta Ads (Instagram)</option>
                 <option value="Meta Ads (Facebook)">Meta Ads (Facebook)</option>
                 <option value="WhatsApp Business API">WhatsApp Business API</option>

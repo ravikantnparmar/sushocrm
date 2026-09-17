@@ -178,9 +178,46 @@ include __DIR__ . '/../../includes/header.php';
           <?php if($lead['industry_type']): ?> | <?= e($lead['industry_type']) ?><?php endif; ?>
         </div>
       </div>
-      <div class="d-flex gap-2 mt-3 mt-sm-0">
+      <div class="d-flex gap-2 mt-3 mt-sm-0 flex-wrap">
         <a href="index.php" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i>Back</a>
         <a href="edit.php?id=<?= $id ?>" class="btn btn-primary btn-sm"><i class="bi bi-pencil-fill me-1"></i>Edit Opportunity</a>
+        
+        <!-- LinkedIn & Sales Navigator B2B Intelligence Dropdown -->
+        <div class="dropdown">
+          <button class="btn btn-sm text-white fw-semibold dropdown-toggle d-inline-flex align-items-center gap-1" style="background:#0A66C2;border-color:#0A66C2" data-bs-toggle="dropdown">
+            <i class="bi bi-linkedin"></i> LinkedIn B2B
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0" style="border-radius:10px;min-width:240px">
+            <li>
+              <a class="dropdown-item py-2 d-flex align-items-center gap-2" href="https://www.linkedin.com/sales/search/people?keywords=<?= urlencode($lead['company_name']) ?>" target="_blank" rel="noopener">
+                <i class="bi bi-person-bounding-box text-primary fs-6"></i>
+                <div>
+                  <div class="fw-semibold small">Find on Sales Navigator</div>
+                  <div class="text-muted" style="font-size:11px">Decision makers at <?= e($lead['company_name']) ?></div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item py-2 d-flex align-items-center gap-2" href="https://www.linkedin.com/search/results/companies/?keywords=<?= urlencode($lead['company_name']) ?>" target="_blank" rel="noopener">
+                <i class="bi bi-building text-primary fs-6"></i>
+                <div>
+                  <div class="fw-semibold small">Company Profile Search</div>
+                  <div class="text-muted" style="font-size:11px">LinkedIn organization page</div>
+                </div>
+              </a>
+            </li>
+            <?php if(!empty($lead['company_linkedin'])): ?>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <a class="dropdown-item py-2 d-flex align-items-center gap-2 text-success fw-semibold" href="<?= htmlspecialchars($lead['company_linkedin']) ?>" target="_blank" rel="noopener">
+                <i class="bi bi-box-arrow-up-right"></i>
+                <span class="small">Open Linked Company Page</span>
+              </a>
+            </li>
+            <?php endif; ?>
+          </ul>
+        </div>
+
         <div class="dropdown">
           <button class="btn btn-outline-secondary btn-sm dropdown-toggle" data-bs-toggle="dropdown">Actions</button>
           <ul class="dropdown-menu dropdown-menu-end">
@@ -253,6 +290,17 @@ include __DIR__ . '/../../includes/header.php';
             <div class="info-item">
               <div class="label">Company Website</div>
               <div class="value"><?= $lead['company_website'] ? '<a href="'.e(formatUrl($lead['company_website'])).'" target="_blank">View Site <i class="bi bi-box-arrow-up-right ms-1"></i></a>' : '-' ?></div>
+            </div>
+            <div class="info-item">
+              <div class="label">LinkedIn & Sales Nav</div>
+              <div class="value">
+                <a href="https://www.linkedin.com/sales/search/people?keywords=<?= urlencode($lead['company_name']) ?>" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary py-0 px-2 fw-semibold" style="font-size:11px" title="Search Decision Makers on Sales Navigator">
+                  <i class="bi bi-linkedin me-1"></i>Sales Nav
+                </a>
+                <a href="https://www.linkedin.com/search/results/companies/?keywords=<?= urlencode($lead['company_name']) ?>" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary py-0 px-2 ms-1" style="font-size:11px" title="Search Official LinkedIn Company Page">
+                  <i class="bi bi-building me-1"></i>Page
+                </a>
+              </div>
             </div>
           </div>
           <hr>
@@ -351,7 +399,13 @@ include __DIR__ . '/../../includes/header.php';
               <?php foreach($contacts as $c): ?>
               <tr>
                 <td>
-                  <div class="fw-bold"><?= e($c['name']) ?> <?= $c['is_primary']?'<span class="badge bg-primary ms-1" style="font-size:9px;">PRIMARY</span>':'' ?></div>
+                  <div class="fw-bold d-flex align-items-center gap-1 flex-wrap">
+                    <span><?= e($c['name']) ?></span>
+                    <?= $c['is_primary']?'<span class="badge bg-primary ms-1" style="font-size:9px;">PRIMARY</span>':'' ?>
+                    <a href="https://www.linkedin.com/sales/search/people?keywords=<?= urlencode($c['name'] . ' ' . ($lead['company_name'] ?? '')) ?>" target="_blank" rel="noopener" class="badge bg-primary-subtle text-primary border border-primary-subtle text-decoration-none" style="font-size:9.5px;" title="Find <?= e($c['name']) ?> on Sales Navigator">
+                      <i class="bi bi-linkedin"></i> Sales Nav
+                    </a>
+                  </div>
                   <!-- removed designation -->
                 </td>
                 <td><span class="badge bg-light text-dark border"><?= e($c['contact_type']) ?></span></td>

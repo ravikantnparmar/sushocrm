@@ -46,13 +46,13 @@ try {
         lead_code, lead_date, lead_status, lead_priority, lead_source, lead_type,
         assigned_to, actual_followup_date, next_followup_date, expected_closing_date,
         company_name, company_type, industry_type, tin_number,
-        company_email, company_website, gst_number, company_status,
+        company_email, company_website, company_linkedin, gst_number, company_status,
         site_stage, project_type,
         google_location, google_address, google_maps_link, lat, lng,
         address_line1, address_line2, area, city, state, pincode,
         product_type, requirement_description, estimated_budget,
         purchase_timeline, competitor_info, created_by
-    ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+    ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
 
     db()->prepare($sql)->execute([
         $leadCode,
@@ -71,6 +71,7 @@ try {
         $_POST['tin_number']            ?? null,
         $_POST['company_email']         ?? null,
         $_POST['company_website']       ?? null,
+        $_POST['company_linkedin']      ?? null,
         $_POST['gst_number']            ?? null,
         $_POST['company_status']        ?? 'Active',
         $_POST['site_stage']            ?? null,

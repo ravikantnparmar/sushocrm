@@ -789,6 +789,14 @@ include __DIR__ . '/../../includes/header.php';
                       value="<?= e($lead['company_website']) ?>">
                   </div>
                 </div>
+                <div class="col-md-6">
+                  <label class="form-label">Company LinkedIn / Sales Nav Profile</label>
+                  <div class="input-group">
+                    <span class="input-group-text text-primary"><i class="bi bi-linkedin"></i></span>
+                    <input type="text" inputmode="url" name="company_linkedin" class="form-control" placeholder="e.g. https://www.linkedin.com/company/..."
+                      value="<?= e($lead['company_linkedin'] ?? '') ?>">
+                  </div>
+                </div>
               </div>
             </div>
           </div><!-- /ls-card company -->

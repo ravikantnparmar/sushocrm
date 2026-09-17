@@ -60,8 +60,11 @@ include __DIR__ . '/../../includes/header.php';
     <h1><?= e($c['name']) ?></h1>
     <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="<?= BASE_URL ?>/modules/dashboard/index.php">Home</a></li><li class="breadcrumb-item"><a href="index.php">Contacts</a></li><li class="breadcrumb-item active"><?= e($c['name']) ?></li></ol></nav>
   </div>
-  <div class="page-header-right">
-    <a href="edit.php?id=<?= $id ?>" class="btn btn-outline-primary"><i class="bi bi-pencil me-1"></i>Edit Profile</a>
+  <div class="page-header-right d-flex gap-2">
+    <a href="https://www.linkedin.com/sales/search/people?keywords=<?= urlencode($c['name'] . ' ' . ($c['organization_name'] ?? '')) ?>" target="_blank" rel="noopener" class="btn btn-sm text-white fw-semibold" style="background:#0A66C2">
+      <i class="bi bi-linkedin me-1"></i>Find on Sales Navigator
+    </a>
+    <a href="edit.php?id=<?= $id ?>" class="btn btn-outline-primary btn-sm"><i class="bi bi-pencil me-1"></i>Edit Profile</a>
   </div>
 </div>
 
@@ -112,6 +115,20 @@ include __DIR__ . '/../../includes/header.php';
             <div><div class="text-muted small">Website</div><div class="fw-semibold small"><a href="<?= e($c['website']) ?>" target="_blank"><?= e($c['website']) ?></a></div></div>
           </div>
         <?php endif; ?>
+        <div class="d-flex gap-3 mb-3">
+          <div class="text-muted" style="width:20px"><i class="bi bi-linkedin text-primary"></i></div>
+          <div>
+            <div class="text-muted small">LinkedIn & Sales Nav</div>
+            <div class="d-flex gap-1 mt-1">
+              <a href="https://www.linkedin.com/sales/search/people?keywords=<?= urlencode($c['name'] . ' ' . ($c['organization_name'] ?? '')) ?>" target="_blank" rel="noopener" class="btn btn-sm btn-outline-primary py-0 px-2 fw-semibold" style="font-size:11px">
+                <i class="bi bi-linkedin me-1"></i>Sales Nav
+              </a>
+              <a href="https://www.linkedin.com/search/results/people/?keywords=<?= urlencode($c['name'] . ' ' . ($c['organization_name'] ?? '')) ?>" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary py-0 px-2" style="font-size:11px">
+                <i class="bi bi-person me-1"></i>Profile
+              </a>
+            </div>
+          </div>
+        </div>
         <?php if($c['city']): ?>
           <div class="d-flex gap-3 mb-0">
             <div class="text-muted" style="width:20px"><i class="bi bi-geo-alt"></i></div>
